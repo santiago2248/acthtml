@@ -1,0 +1,3575 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pepohub - Juegos</title>
+<style>
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
+body {
+background: #000;
+color: white;
+font-family: Arial, Helvetica, sans-serif;
+}
+/* HEADER */
+header {
+height: 70px;
+background: #111;
+display: flex;
+align-items: center;
+padding: 0 40px;
+border-bottom: 1px solid #292929;
+}
+.logo {
+font-size: 38px;
+font-weight: bold;
+display: flex;
+align-items: center;
+}
+.pepo {
+color: white;
+}
+.hub {
+background: #1683ff;
+color: black;
+padding: 2px 10px;
+border-radius: 5px;
+margin-left: 3px;
+}
+nav {
+margin-left: 50px;
+}
+nav a {
+color: #ddd;
+text-decoration: none;
+margin-right: 25px;
+font-size: 16px;
+}
+nav a:hover {
+color: #1683ff;
+}
+/* MENU */
+main {
+max-width: 1200px;
+margin: 50px auto;
+padding: 20px;
+}
+.titulo {
+font-size: 45px;
+margin-bottom: 10px;
+}
+.descripcion {
+color: #999;
+margin-bottom: 35px;
+}
+/* TARJETAS */
+.juegos {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 25px;
+}
+.juego {
+background: #151515;
+border: 1px solid #292929;
+border-radius: 12px;
+overflow: hidden;
+cursor: pointer;
+transition:
+transform 0.2s,
+border-color 0.2s,
+box-shadow 0.2s;
+}
+.juego:hover {
+transform: scale(1.03);
+border-color: #1683ff;
+box-shadow:
+0 0 25px
+rgba(22,131,255,0.25);
+}
+.miniatura {
+height: 190px;
+background:
+linear-gradient(
+135deg,
+#061529,
+#1683ff
+);
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 75px;
+position: relative;
+}
+.play {
+position: absolute;
+bottom: 12px;
+left: 12px;
+width: 45px;
+height: 45px;
+border-radius: 50%;
+background: #1683ff;
+color: black;
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 20px;
+}
+.info {
+padding: 18px;
+}
+.info h2 {
+color: #1683ff;
+margin-bottom: 8px;
+}
+.info p {
+color: #999;
+font-size: 14px;
+line-height: 1.4;
+}
+/* ZONA JUEGO */
+#zonaJuego {
+display: none;
+text-align: center;
+}
+.volver {
+display: inline-block;
+background: #1683ff;
+color: black;
+padding: 11px 20px;
+border-radius: 7px;
+font-weight: bold;
+cursor: pointer;
+margin-bottom: 20px;
+}
+.volver:hover {
+background: #4da3ff;
+}
+#tituloJuego {
+font-size: 35px;
+margin-bottom: 8px;
+}
+#controlesJuego {
+color: #777;
+margin-top: 12px;
+font-size: 15px;
+}
+/* CONTROLES MODO DE JUEGO */
+.modo-container {
+margin-bottom: 15px;
+}
+.btn-modo {
+background: #222;
+color: white;
+border: 1px solid #1683ff;
+padding: 8px 16px;
+margin: 0 5px;
+border-radius: 5px;
+cursor: pointer;
+font-weight: bold;
+}
+.btn-modo.activo, .btn-modo:hover {
+background: #1683ff;
+color: black;
+}
+/* CANVAS */
+#canvas {
+display: block;
+width: 900px;
+height: 600px;
+max-width: 100%;
+margin: auto;
+background: #061529;
+border:
+3px solid #1683ff;
+border-radius: 12px;
+box-shadow:
+0 0 30px
+rgba(22,131,255,0.25);
+}
+/* RESPONSIVE */
+@media(max-width: 800px) {
+header {
+padding: 0 15px;
+}
+nav {
+display: none;
+}
+.juegos {
+grid-template-columns: 1fr;
+}
+#canvas {
+width: 100%;
+height: auto;
+}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">
+<span class="pepo">
+pepo
+</span>
+<span class="hub">
+hub
+</span>
+</div>
+<nav>
+<a href="#" onclick="volverMenu()">
+Inicio
+</a>
+<a href="#juegos">
+Juegos
+</a>
+<a href="#juegos">
+Categorías
+</a>
+<a href="#juegos">
+Tendencias
+</a>
+</nav>
+</header>
+<main>
+<div id="menu">
+<h1 class="titulo">
+🎮Juegos
+</h1>
+<p class="descripcion">
+Elegí un juego y empezá a jugar.
+</p>
+<section class="juegos" id="juegos">
+<!-- SNAKE -->
+<div
+class="juego"
+onclick="abrirJuego('snake')"
+>
+<div class="miniatura">
+🐍
+<div class="play">
+▶
+</div>
+</div>
+<div class="info">
+<h2>
+Snake
+</h2>
+<p>
+Comé la comida, hacé crecer
+la serpiente y conseguí el
+mayor puntaje posible.
+</p>
+</div>
+</div>
+<!-- PONG -->
+<div
+class="juego"
+onclick="abrirJuego('pong')"
+>
+<div class="miniatura">
+🏓
+<div class="play">
+▶
+</div>
+</div>
+<div class="info">
+<h2>
+Pong
+</h2>
+<p>
+Enfrentate a la computadora
+o a un amigo llevando la pelota.
+</p>
+</div>
+</div>
+<!-- DINO -->
+<div
+class="juego"
+onclick="abrirJuego('dino')"
+>
+<div class="miniatura">
+🦖
+<div class="play">
+▶
+</div>
+</div>
+<div class="info">
+<h2>
+Dino Runner
+</h2>
+<p>
+Corré sin parar, saltá los
+cactus y conseguí el récord.
+</p>
+</div>
+</div>
+<!-- BREAKOUT -->
+<div
+class="juego"
+onclick="abrirJuego('breakout')"
+>
+<div class="miniatura">
+🧱
+<div class="play">
+▶
+</div>
+</div>
+<div class="info">
+<h2>
+Breakout
+</h2>
+<p>
+Rompé todos los bloques
+usando la pelota y la paleta.
+</p>
+</div>
+</div>
+<!-- FLAPPY -->
+<div
+class="juego"
+onclick="abrirJuego('flappy')"
+>
+<div class="miniatura">
+🐦
+<div class="play">
+▶
+</div>
+</div>
+<div class="info">
+<h2>
+Flappy Bird
+</h2>
+<p>
+Controlá el vuelo y pasá
+entre las tuberías.
+</p>
+</div>
+</div>
+<!-- PENALES -->
+<div
+class="juego"
+onclick="abrirJuego('penales')"
+>
+<div class="miniatura">
+⚽
+<div class="play">
+▶
+</div>
+</div>
+<div class="info">
+<h2>
+Penales
+</h2>
+<p>
+Pateá o atajá los penales frente a la CPU o contra otro jugador.
+</p>
+</div>
+</div>
+<!-- POOL -->
+<div
+class="juego"
+onclick="abrirJuego('pool')"
+>
+<div class="miniatura">
+🎱
+<div class="play">
+▶
+</div>
+</div>
+<div class="info">
+<h2>
+Pool 8-Ball
+</h2>
+<p>
+Apunta con el taco y embocá las bolas en la mesa.
+</p>
+</div>
+</div>
+<!-- SUMO -->
+<div
+class="juego"
+onclick="abrirJuego('sumo')"
+>
+<div class="miniatura">
+🤼
+<div class="play">
+▶
+</div>
+</div>
+<div class="info">
+<h2>
+Sumo Bumper
+</h2>
+<p>
+Empujá a tus rivales fuera del dohyo. Soporta de 1 a 4 jugadores.
+</p>
+</div>
+</div>
+<!-- AJEDREZ -->
+<div
+class="juego"
+onclick="abrirJuego('ajedrez')"
+>
+<div class="miniatura">
+♟️
+<div class="play">
+▶
+</div>
+</div>
+<div class="info">
+<h2>
+Ajedrez
+</h2>
+<p>
+El clásico juego de estrategia contra la CPU o en 2 Jugadores.
+</p>
+</div>
+</div>
+</section>
+</div>
+<!-- ZONA DEL JUEGO -->
+<div id="zonaJuego">
+<div
+class="volver"
+onclick="volverMenu()"
+>
+← Volver a juegos
+</div>
+<h1 id="tituloJuego">
+Juego
+</h1>
+<div id="selectorModo" class="modo-container"></div>
+<canvas
+id="canvas"
+width="900"
+height="600"
+></canvas>
+<p id="controlesJuego">
+Controles
+</p>
+</div>
+</main>
+<script>
+/* =========================================================
+CANVAS
+========================================================= */
+const canvas =
+document.getElementById("canvas");
+const ctx =
+canvas.getContext("2d");
+let juegoActual = "";
+let juegoActivo = false;
+let animationFrame = null;
+let teclas = {};
+let modoJuego = "cpu"; // "cpu" o "2p"
+let sumoCantJugadores = 2; // Para sumo: 1 (vs 1 CPU), 2, 3, 4
+/* =========================================================
+TECLADO
+========================================================= */
+document.addEventListener(
+"keydown",
+function(event) {
+teclas[event.key] = true;
+teclas[event.code] = true;
+if (
+[
+"ArrowUp",
+"ArrowDown",
+"ArrowLeft",
+"ArrowRight",
+"Space"
+].includes(event.code)
+) {
+event.preventDefault();
+}
+}
+);
+document.addEventListener(
+"keyup",
+function(event) {
+teclas[event.key] = false;
+teclas[event.code] = false;
+}
+);
+/* =========================================================
+ABRIR JUEGO
+========================================================= */
+function abrirJuego(tipo) {
+detenerJuego();
+teclas = {};
+juegoActual = tipo;
+document.getElementById("menu")
+.style.display = "none";
+document.getElementById("zonaJuego")
+.style.display = "block";
+const selector = document.getElementById("selectorModo");
+selector.innerHTML = "";
+if (["pong", "penales", "pool", "ajedrez"].includes(tipo)) {
+selector.innerHTML = `
+<button class="btn-modo ${modoJuego === 'cpu' ? 'activo' : ''}"
+onclick="cambiarModo('cpu')">1 Player vs CPU</button>
+<button class="btn-modo ${modoJuego === '2p' ? 'activo' : ''}"
+onclick="cambiarModo('2p')">2 Players</button>
+`;
+} else if (tipo === "sumo") {
+selector.innerHTML = `
+<button class="btn-modo ${sumoCantJugadores === 1 ? 'activo' : ''}"
+onclick="cambiarSumoJugadores(1)">1 Player (vs 1 CPU)</button>
+<button class="btn-modo ${sumoCantJugadores === 2 ? 'activo' : ''}"
+onclick="cambiarSumoJugadores(2)">2 Players</button>
+<button class="btn-modo ${sumoCantJugadores === 3 ? 'activo' : ''}"
+onclick="cambiarSumoJugadores(3)">3 Players</button>
+<button class="btn-modo ${sumoCantJugadores === 4 ? 'activo' : ''}"
+onclick="cambiarSumoJugadores(4)">4 Players</button>
+`;
+}
+if (tipo === "snake") {
+document.getElementById("tituloJuego")
+.innerText = "🐍Snake";
+document.getElementById("controlesJuego")
+.innerText =
+"Controles: ↑ ↓ ← →";
+iniciarSnake();
+}
+if (tipo === "pong") {
+document.getElementById("tituloJuego")
+.innerText = "🏓Pong";
+document.getElementById("controlesJuego")
+.innerText =
+"Controles P1: W / S | Controles P2: ↑ / ↓";
+iniciarPong();
+}
+if (tipo === "dino") {
+document.getElementById("tituloJuego")
+.innerText = "🦖Dino Runner";
+document.getElementById("controlesJuego")
+.innerText =
+"Controles: ESPACIO";
+iniciarDino();
+}
+if (tipo === "breakout") {
+document.getElementById("tituloJuego")
+.innerText = "🧱Breakout";
+document.getElementById("controlesJuego")
+.innerText =
+"Controles: ← →";
+iniciarBreakout();
+}
+if (tipo === "flappy") {
+document.getElementById("tituloJuego")
+.innerText = "🐦Flappy Bird";
+document.getElementById("controlesJuego")
+.innerText =
+"Controles: ESPACIO";
+iniciarFlappy();
+}
+if (tipo === "penales") {
+document.getElementById("tituloJuego")
+.innerText = "⚽Penales";
+document.getElementById("controlesJuego")
+.innerText =
+"Controles: Clic en el arco para patear/atajar";
+iniciarPenales();
+}
+if (tipo === "pool") {
+document.getElementById("tituloJuego")
+.innerText = "🎱Pool 8-Ball";
+document.getElementById("controlesJuego")
+.innerText =
+"Controles: Mover ratón para apuntar, mantener Clic para dar potencia";
+iniciarPool();
+}
+if (tipo === "sumo") {
+document.getElementById("tituloJuego")
+.innerText = "🤼Sumo Bumper";
+document.getElementById("controlesJuego")
+.innerText =
+"P1: WASD | P2: Flechas | P3: IJKL | P4: Numpad 8456";
+iniciarSumo();
+}
+if (tipo === "ajedrez") {
+document.getElementById("tituloJuego")
+.innerText = "♟️Ajedrez";
+document.getElementById("controlesJuego")
+.innerText =
+"Controles: Clic en pieza y clic en casilla de destino";
+iniciarAjedrez();
+}
+}
+function cambiarModo(modo) {
+modoJuego = modo;
+abrirJuego(juegoActual);
+}
+function cambiarSumoJugadores(cant) {
+sumoCantJugadores = cant;
+abrirJuego("sumo");
+}
+/* =========================================================
+DETENER
+========================================================= */
+function detenerJuego() {
+juegoActivo = false;
+if (animationFrame !== null) {
+cancelAnimationFrame(
+animationFrame
+);
+animationFrame = null;
+}
+canvas.onmousedown = null;
+canvas.onmousemove = null;
+canvas.onmouseup = null;
+}
+/* =========================================================
+VOLVER
+========================================================= */
+function volverMenu() {
+detenerJuego();
+teclas = {};
+ctx.clearRect(
+0,
+0,
+canvas.width,
+canvas.height
+);
+document.getElementById("zonaJuego")
+.style.display = "none";
+document.getElementById("menu")
+.style.display = "block";
+}
+/* =========================================================
+FONDO
+========================================================= */
+function fondo() {
+ctx.fillStyle =
+"#061529";
+ctx.fillRect(
+0,
+0,
+canvas.width,
+canvas.height
+);
+}
+/* =========================================================
+GAME OVER
+========================================================= */
+function pantallaGameOver(
+titulo,
+texto
+) {
+ctx.fillStyle =
+"rgba(0,0,0,0.82)";
+ctx.fillRect(
+0,
+0,
+canvas.width,
+canvas.height
+);
+ctx.textAlign =
+"center";
+ctx.fillStyle =
+"#1683ff";
+ctx.font =
+"bold 52px Arial";
+ctx.fillText(
+titulo,
+450,
+260
+);
+ctx.fillStyle =
+"white";
+ctx.font =
+"26px Arial";
+ctx.fillText(
+texto,
+450,
+315
+);
+ctx.fillStyle =
+"#999";
+ctx.font =
+"18px Arial";
+ctx.fillText(
+"Presioná ESPACIO para volver a jugar",
+450,
+380
+);
+ctx.textAlign =
+"left";
+}
+function terminarJuego(
+titulo,
+texto
+) {
+detenerJuego();
+pantallaGameOver(
+titulo,
+texto
+);
+function reiniciar(event) {
+if (
+event.code === "Space"
+) {
+document.removeEventListener(
+"keydown",
+reiniciar
+);
+abrirJuego(
+juegoActual
+);
+}
+}
+document.addEventListener(
+"keydown",
+reiniciar
+);
+}
+/* =========================================================
+SNAKE
+========================================================= */
+const SNAKE_SIZE = 16;
+const SNAKE_COLS =
+Math.floor(
+canvas.width /
+SNAKE_SIZE
+);
+const SNAKE_ROWS =
+Math.floor(
+canvas.height /
+SNAKE_SIZE
+);
+let snake;
+let snakeComida;
+let snakeDireccion;
+let snakeSiguienteDireccion;
+let snakeUltimoMovimiento;
+let snakeVelocidad;
+let snakePuntos;
+function iniciarSnake() {
+juegoActivo = true;
+const centroX =
+Math.floor(
+SNAKE_COLS / 2
+);
+const centroY =
+Math.floor(
+SNAKE_ROWS / 2
+);
+snake = [
+{
+x: centroX,
+y: centroY
+},
+{
+x: centroX - 1,
+y: centroY
+},
+{
+x: centroX - 2,
+y: centroY
+}
+];
+snakeDireccion =
+"right";
+snakeSiguienteDireccion =
+"right";
+snakeUltimoMovimiento =
+performance.now();
+snakeVelocidad =
+120;
+snakePuntos =
+0;
+snakeComida =
+nuevaComidaSnake();
+actualizarSnake();
+}
+function nuevaComidaSnake() {
+let comida;
+do {
+comida = {
+x:
+Math.floor(
+Math.random() *
+SNAKE_COLS
+),
+y:
+Math.floor(
+Math.random() *
+SNAKE_ROWS
+)
+};
+}
+while (
+snake.some(
+parte =>
+parte.x === comida.x &&
+parte.y === comida.y
+)
+);
+return comida;
+}
+function dibujarSnake() {
+fondo();
+ctx.strokeStyle =
+"rgba(22,131,255,0.08)";
+ctx.lineWidth = 1;
+for (
+let x = 0;
+x <= canvas.width;
+x += SNAKE_SIZE
+) {
+ctx.beginPath();
+ctx.moveTo(
+x,
+0
+);
+ctx.lineTo(
+x,
+SNAKE_ROWS * SNAKE_SIZE
+);
+ctx.stroke();
+}
+for (
+let y = 0;
+y <= canvas.height;
+y += SNAKE_SIZE
+) {
+ctx.beginPath();
+ctx.moveTo(
+0,
+y
+);
+ctx.lineTo(
+SNAKE_COLS * SNAKE_SIZE,
+y
+);
+ctx.stroke();
+}
+ctx.fillStyle =
+"#ff4545";
+ctx.beginPath();
+ctx.arc(
+snakeComida.x *
+SNAKE_SIZE +
+SNAKE_SIZE / 2,
+snakeComida.y *
+SNAKE_SIZE +
+SNAKE_SIZE / 2,
+5,
+0,
+Math.PI * 2
+);
+ctx.fill();
+snake.forEach(
+function(parte, index) {
+const x =
+parte.x *
+SNAKE_SIZE;
+const y =
+parte.y *
+SNAKE_SIZE;
+ctx.fillStyle =
+index === 0
+? "#4da3ff"
+: "#1683ff";
+ctx.fillRect(
+x + 1,
+y + 1,
+SNAKE_SIZE - 2,
+SNAKE_SIZE - 2
+);
+if (
+index === 0
+) {
+ctx.fillStyle =
+"white";
+let ojo1X =
+x + 5;
+let ojo2X =
+x + 11;
+let ojosY =
+y + 5;
+if (
+snakeDireccion === "left"
+) {
+ojo1X =
+x + 4;
+ojo2X =
+x + 4;
+ojosY =
+y + 5;
+}
+if (
+snakeDireccion === "right"
+) {
+ojo1X =
+x + 11;
+ojo2X =
+x + 11;
+ojosY =
+y + 5;
+}
+if (
+snakeDireccion === "up"
+) {
+ojo1X =
+x + 5;
+ojo2X =
+x + 11;
+ojosY =
+y + 4;
+}
+if (
+snakeDireccion === "down"
+) {
+ojo1X =
+x + 5;
+ojo2X =
+x + 11;
+ojosY =
+y + 11;
+}
+ctx.fillRect(
+ojo1X,
+ojosY,
+2,
+2
+);
+ctx.fillRect(
+ojo2X,
+ojosY,
+2,
+2
+);
+}
+}
+);
+ctx.fillStyle =
+"white";
+ctx.font =
+"bold 24px Arial";
+ctx.fillText(
+"Puntos: " +
+snakePuntos,
+20,
+30
+);
+}
+function actualizarSnake(
+ahora = performance.now()
+) {
+if (!juegoActivo)
+return;
+if (
+teclas["ArrowUp"] &&
+snakeDireccion !== "down"
+) {
+snakeSiguienteDireccion =
+"up";
+}
+if (
+teclas["ArrowDown"] &&
+snakeDireccion !== "up"
+) {
+snakeSiguienteDireccion =
+"down";
+}
+if (
+teclas["ArrowLeft"] &&
+snakeDireccion !== "right"
+) {
+snakeSiguienteDireccion =
+"left";
+}
+if (
+teclas["ArrowRight"] &&
+snakeDireccion !== "left"
+) {
+snakeSiguienteDireccion =
+"right";
+}
+if (
+ahora -
+snakeUltimoMovimiento >=
+snakeVelocidad
+) {
+snakeUltimoMovimiento =
+ahora;
+snakeDireccion =
+snakeSiguienteDireccion;
+let cabeza = {
+x: snake[0].x,
+y: snake[0].y
+};
+if (
+snakeDireccion === "up"
+)
+cabeza.y--;
+if (
+snakeDireccion === "down"
+)
+cabeza.y++;
+if (
+snakeDireccion === "left"
+)
+cabeza.x--;
+if (
+snakeDireccion === "right"
+)
+cabeza.x++;
+if (
+cabeza.x < 0 ||
+cabeza.x >=
+SNAKE_COLS ||
+cabeza.y < 0 ||
+cabeza.y >=
+SNAKE_ROWS
+) {
+terminarJuego(
+"GAME OVER",
+"Puntos: " +
+snakePuntos
+);
+return;
+}
+const comiendo =
+cabeza.x ===
+snakeComida.x &&
+cabeza.y ===
+snakeComida.y;
+const cuerpoARevisar =
+comiendo
+? snake
+: snake.slice(
+0,
+snake.length - 1
+);
+if (
+cuerpoARevisar.some(
+parte =>
+cabeza.x === parte.x &&
+cabeza.y === parte.y
+)
+) {
+terminarJuego(
+"GAME OVER",
+"Puntos: " +
+snakePuntos
+);
+return;
+}
+snake.unshift(
+cabeza
+);
+if (
+comiendo
+) {
+snakePuntos++;
+if (
+snakePuntos % 3 === 0 &&
+snakeVelocidad > 55
+) {
+snakeVelocidad -= 5;
+}
+snakeComida =
+nuevaComidaSnake();
+}
+else {
+snake.pop();
+}
+}
+dibujarSnake();
+animationFrame =
+requestAnimationFrame(
+actualizarSnake
+);
+}
+/* =========================================================
+PONG
+========================================================= */
+let pongJugadorY;
+let pongCPUY;
+let pongPelotaX;
+let pongPelotaY;
+let pongVX;
+let pongVY;
+let pongJugador;
+let pongCPU;
+function iniciarPong() {
+juegoActivo = true;
+pongJugadorY = 250;
+pongCPUY = 250;
+pongJugador = 0;
+pongCPU = 0;
+reiniciarPelotaPong();
+actualizarPong();
+}
+function reiniciarPelotaPong() {
+pongPelotaX = 450;
+pongPelotaY = 300;
+let direccion =
+Math.random() < 0.5
+? -1
+: 1;
+pongVX =
+5 * direccion;
+pongVY =
+Math.random() < 0.5
+? 3
+: -3;
+}
+function dibujarPong() {
+fondo();
+ctx.strokeStyle =
+"rgba(255,255,255,0.18)";
+ctx.lineWidth = 3;
+ctx.setLineDash([
+12,
+14
+]);
+ctx.beginPath();
+ctx.moveTo(
+450,
+0
+);
+ctx.lineTo(
+450,
+600
+);
+ctx.stroke();
+ctx.setLineDash([]);
+ctx.fillStyle =
+"#1683ff";
+ctx.beginPath();
+ctx.roundRect(
+30,
+pongJugadorY,
+18,
+100,
+8
+);
+ctx.fill();
+ctx.fillStyle =
+"#ff3030";
+ctx.beginPath();
+ctx.roundRect(
+852,
+pongCPUY,
+18,
+100,
+8
+);
+ctx.fill();
+ctx.fillStyle =
+"white";
+ctx.beginPath();
+ctx.arc(
+pongPelotaX,
+pongPelotaY,
+11,
+0,
+Math.PI * 2
+);
+ctx.fill();
+ctx.textAlign =
+"center";
+ctx.fillStyle =
+"white";
+ctx.font =
+"bold 55px Arial";
+ctx.fillText(
+pongJugador,
+350,
+65
+);
+ctx.fillText(
+pongCPU,
+550,
+65
+);
+ctx.textAlign =
+"left";
+}
+function actualizarPong() {
+if (!juegoActivo)
+return;
+if (
+teclas["w"] ||
+teclas["W"]
+) {
+pongJugadorY -= 7;
+}
+if (
+teclas["s"] ||
+teclas["S"]
+) {
+pongJugadorY += 7;
+}
+pongJugadorY =
+Math.max(
+0,
+Math.min(
+500,
+pongJugadorY
+)
+);
+if (modoJuego === "2p") {
+if (teclas["ArrowUp"]) pongCPUY -= 7;
+if (teclas["ArrowDown"]) pongCPUY += 7;
+} else {
+let centroCPU =
+pongCPUY + 50;
+if (
+centroCPU <
+pongPelotaY - 10
+) {
+pongCPUY += 4.3;
+}
+if (
+centroCPU >
+pongPelotaY + 10
+) {
+pongCPUY -= 4.3;
+}
+}
+pongCPUY =
+Math.max(
+0,
+Math.min(
+500,
+pongCPUY
+)
+);
+pongPelotaX +=
+pongVX;
+pongPelotaY +=
+pongVY;
+if (
+pongPelotaY <= 11
+) {
+pongPelotaY = 11;
+pongVY =
+Math.abs(
+pongVY
+);
+}
+if (
+pongPelotaY >= 589
+) {
+pongPelotaY = 589;
+pongVY =
+-Math.abs(
+pongVY
+);
+}
+if (
+pongPelotaX - 11 <= 48 &&
+pongPelotaX + 11 >= 30 &&
+pongPelotaY >= pongJugadorY &&
+pongPelotaY <=
+pongJugadorY + 100 &&
+pongVX < 0
+) {
+pongPelotaX = 49;
+pongVX =
+Math.abs(
+pongVX
+);
+let diferencia =
+pongPelotaY -
+(pongJugadorY + 50);
+pongVY =
+diferencia * 0.12;
+aumentarVelocidadPong();
+}
+if (
+pongPelotaX + 11 >= 852 &&
+pongPelotaX - 11 <= 870 &&
+pongPelotaY >= pongCPUY &&
+pongPelotaY <=
+pongCPUY + 100 &&
+pongVX > 0
+) {
+pongPelotaX = 851;
+pongVX =
+-Math.abs(
+pongVX
+);
+let diferencia =
+pongPelotaY -
+(pongCPUY + 50);
+pongVY =
+diferencia * 0.12;
+aumentarVelocidadPong();
+}
+if (
+pongPelotaX < -30
+) {
+pongCPU++;
+reiniciarPelotaPong();
+}
+if (
+pongPelotaX > 930
+) {
+pongJugador++;
+reiniciarPelotaPong();
+}
+if (
+pongJugador >= 10
+) {
+terminarJuego(
+"¡JUGADOR 1 GANA!",
+"Resultado: " +
+pongJugador +
+" - " +
+pongCPU
+);
+return;
+}
+if (
+pongCPU >= 10
+) {
+terminarJuego(
+modoJuego === "2p" ? "¡JUGADOR 2 GANA!" : "GANÓ LA CPU",
+"Resultado: " +
+pongJugador +
+" - " +
+pongCPU
+);
+return;
+}
+dibujarPong();
+animationFrame =
+requestAnimationFrame(
+actualizarPong
+);
+}
+function aumentarVelocidadPong() {
+let direccionX =
+pongVX >= 0
+? 1
+: -1;
+let velocidad =
+Math.abs(
+pongVX
+) + 0.25;
+velocidad =
+Math.min(
+velocidad,
+10
+);
+pongVX =
+velocidad *
+direccionX;
+}
+/* =========================================================
+DINO RUNNER
+========================================================= */
+const DINO_CORRIENDO = [
+"0000000000111111",
+"0000000001101111",
+"0000000001111111",
+"0000000001110000",
+"0000000001111111",
+"0100000011111110",
+"0100000111111110",
+"0110001111111110",
+"0111111111110000",
+"0011111111110000",
+"0001111111110000",
+"0000111111110000",
+"0000001110110000",
+"0000001110110000"
+];
+const DINO_SALTANDO = [
+"0000000000111111",
+"0000000001101111",
+"0000000001111111",
+"0000000001110000",
+"0000000001111111",
+"0100000011111110",
+"0100000111111110",
+"0110001111111110",
+"0111111111110000",
+"0011111111110000",
+"0001111111110000",
+"0000111111110000",
+"0000011011000000",
+"0000011011000000"
+];
+let dinoY;
+let dinoVelocidadY;
+let dinoPuntos;
+let dinoObstaculos;
+let dinoFrame;
+let dinoVelocidad;
+let dinoNubes;
+function dibujarPixelArt(
+matriz,
+x,
+y,
+pixel,
+color
+) {
+ctx.fillStyle =
+color;
+for (
+let fila = 0;
+fila < matriz.length;
+fila++
+) {
+for (
+let columna = 0;
+columna < matriz[fila].length;
+columna++
+) {
+if (
+matriz[fila][columna] === "1"
+) {
+ctx.fillRect(
+x +
+columna * pixel,
+y +
+fila * pixel,
+pixel,
+pixel
+);
+}
+}
+}
+}
+function iniciarDino() {
+juegoActivo = true;
+dinoY = 560;
+dinoVelocidadY = 0;
+dinoPuntos = 0;
+dinoObstaculos = [];
+dinoNubes = [];
+dinoFrame = 0;
+dinoVelocidad = 7;
+dinoNubes.push({
+x: 180,
+y: 100,
+velocidad: 0.5
+});
+dinoNubes.push({
+x: 600,
+y: 170,
+velocidad: 0.35
+});
+actualizarDino();
+}
+function dibujarDino() {
+ctx.fillStyle =
+"#f7f7f7";
+ctx.fillRect(
+0,
+0,
+canvas.width,
+canvas.height
+);
+ctx.fillStyle =
+"#d8d8d8";
+dinoNubes.forEach(
+function(nube) {
+ctx.fillRect(
+nube.x,
+nube.y,
+45,
+8
+);
+ctx.fillRect(
+nube.x + 10,
+nube.y - 6,
+25,
+8
+);
+ctx.fillRect(
+nube.x + 28,
+nube.y - 3,
+22,
+8
+);
+}
+);
+ctx.fillStyle =
+"#555";
+ctx.fillRect(
+0,
+560,
+900,
+4
+);
+ctx.fillStyle =
+"#888";
+for (
+let x = 0;
+x < 900;
+x += 70
+) {
+let posicion =
+(
+x -
+dinoFrame *
+dinoVelocidad *
+0.5
+) % 900;
+if (
+posicion < 0
+) {
+posicion += 900;
+}
+ctx.fillRect(
+posicion,
+570,
+28,
+3
+);
+}
+let matriz;
+if (
+dinoY < 560
+) {
+matriz =
+DINO_SALTANDO;
+}
+else {
+matriz =
+Math.floor(
+dinoFrame / 8
+) % 2 === 0
+? DINO_CORRIENDO
+: DINO_SALTANDO;
+}
+const DINO_PIXEL = 5;
+const DINO_X = 100;
+const DINO_ALTO =
+14 * DINO_PIXEL;
+dibujarPixelArt(
+matriz,
+DINO_X,
+dinoY - DINO_ALTO,
+DINO_PIXEL,
+"#222"
+);
+dinoObstaculos.forEach(
+function(obstaculo) {
+dibujarCactus(
+obstaculo.x,
+obstaculo.y,
+obstaculo.tipo,
+obstaculo.tamaño
+);
+}
+);
+ctx.fillStyle =
+"#333";
+ctx.font =
+"bold 24px monospace";
+ctx.fillText(
+"000" +
+Math.floor(dinoPuntos),
+735,
+40
+);
+}
+function dibujarCactus(
+x,
+y,
+tipo,
+tamaño
+) {
+ctx.fillStyle =
+"#333";
+const p =
+tamaño;
+ctx.fillRect(
+x + p,
+y,
+p * 3,
+p * 12
+);
+ctx.fillRect(
+x + p * 1.5,
+y - p,
+p * 2,
+p
+);
+if (
+tipo === 1
+) {
+ctx.fillRect(
+x - p * 2,
+y + p * 4,
+p * 3,
+p * 3
+);
+ctx.fillRect(
+x - p * 2,
+y + p * 2,
+p,
+p * 5
+);
+ctx.fillRect(
+x + p * 4,
+y + p * 6,
+p * 3,
+p * 3
+);
+ctx.fillRect(
+x + p * 6,
+y + p * 4,
+p,
+p * 5
+);
+}
+if (
+tipo === 2
+) {
+ctx.fillRect(
+x + p * 6,
+y + p * 3,
+p * 3,
+p * 9
+);
+ctx.fillRect(
+x + p * 6.5,
+y + p * 2,
+p * 2,
+p
+);
+}
+}
+function actualizarDino() {
+if (!juegoActivo)
+return;
+dinoFrame++;
+if (
+teclas["Space"] &&
+dinoY >= 560
+) {
+dinoVelocidadY =
+-14;
+}
+dinoVelocidadY +=
+0.6;
+dinoY +=
+dinoVelocidadY;
+if (
+dinoY > 560
+) {
+dinoY =
+560;
+dinoVelocidadY =
+0;
+}
+dinoNubes.forEach(
+function(nube) {
+nube.x -=
+nube.velocidad;
+if (
+nube.x < -100
+) {
+nube.x =
+900 +
+Math.random() *
+300;
+nube.y =
+70 +
+Math.random() *
+150;
+}
+}
+);
+let intervalo =
+Math.max(
+65,
+105 -
+Math.floor(
+dinoPuntos / 80
+)
+);
+if (
+dinoFrame % intervalo === 0
+) {
+let tamaño =
+4 +
+Math.floor(
+Math.random() * 2
+);
+let alto =
+12 * tamaño;
+dinoObstaculos.push({
+x: 900,
+y:
+560 -
+alto,
+height:
+alto,
+tipo:
+Math.floor(
+Math.random() * 3
+),
+tamaño:
+tamaño
+});
+}
+dinoObstaculos.forEach(
+function(obstaculo) {
+obstaculo.x -=
+dinoVelocidad;
+}
+);
+dinoObstaculos =
+dinoObstaculos.filter(
+function(obstaculo) {
+return (
+obstaculo.x > -100
+);
+}
+);
+const dinoX =
+100;
+const dinoAncho =
+16 * 5;
+const dinoAlto =
+14 * 5;
+const dinoTop =
+dinoY -
+dinoAlto;
+for (
+let obstaculo
+of dinoObstaculos
+) {
+const cactusAncho =
+obstaculo.tamaño *
+4;
+const cactusX =
+obstaculo.x;
+const cactusY =
+obstaculo.y;
+const margenX = 12;
+const margenY = 8;
+if (
+dinoX +
+dinoAncho -
+margenX >
+cactusX &&
+dinoX +
+margenX <
+cactusX +
+cactusAncho &&
+dinoTop +
+dinoAlto -
+margenY >
+cactusY
+) {
+terminarJuego(
+"GAME OVER",
+"Puntos: " +
+Math.floor(
+dinoPuntos
+)
+);
+return;
+}
+}
+dinoPuntos +=
+0.15;
+dinoVelocidad =
+Math.min(
+15,
+7 +
+dinoPuntos / 600
+);
+dibujarDino();
+animationFrame =
+requestAnimationFrame(
+actualizarDino
+);
+}
+/* =========================================================
+BREAKOUT
+========================================================= */
+let breakoutPaleta;
+let breakoutPelota;
+let breakoutBloques;
+let breakoutPuntos;
+let breakoutVidas;
+let breakoutNivel;
+function iniciarBreakout() {
+juegoActivo = true;
+breakoutPuntos = 0;
+breakoutVidas = 3;
+breakoutNivel = 1;
+crearNivelBreakout();
+actualizarBreakout();
+}
+function crearNivelBreakout() {
+breakoutPaleta = {
+x: 390,
+y: 550,
+width: 120,
+height: 15
+};
+breakoutPelota = {
+x: 450,
+y: 500,
+vx:
+Math.random() > 0.5
+? 4
+: -4,
+vy: -5,
+radio: 9
+};
+breakoutBloques = [];
+let filas =
+Math.min(
+7,
+4 +
+breakoutNivel
+);
+for (
+let fila = 0;
+fila < filas;
+fila++
+) {
+for (
+let columna = 0;
+columna < 10;
+columna++
+) {
+breakoutBloques.push({
+x:
+45 +
+columna * 82,
+y:
+70 +
+fila * 32,
+width: 70,
+height: 22,
+activo: true
+});
+}
+}
+}
+function dibujarBreakout() {
+fondo();
+breakoutBloques.forEach(
+function(bloque, index) {
+if (
+!bloque.activo
+)
+return;
+let fila =
+Math.floor(
+index / 10
+);
+if (
+fila % 3 === 0
+) {
+ctx.fillStyle =
+"#1683ff";
+}
+else if (
+fila % 3 === 1
+) {
+ctx.fillStyle =
+"#4da3ff";
+}
+else {
+ctx.fillStyle =
+"#0d63c7";
+}
+ctx.beginPath();
+ctx.roundRect(
+bloque.x,
+bloque.y,
+bloque.width,
+bloque.height,
+5
+);
+ctx.fill();
+}
+);
+ctx.fillStyle =
+"white";
+ctx.beginPath();
+ctx.roundRect(
+breakoutPaleta.x,
+breakoutPaleta.y,
+breakoutPaleta.width,
+breakoutPaleta.height,
+7
+);
+ctx.fill();
+ctx.fillStyle =
+"#1683ff";
+ctx.beginPath();
+ctx.arc(
+breakoutPelota.x,
+breakoutPelota.y,
+breakoutPelota.radio,
+0,
+Math.PI * 2
+);
+ctx.fill();
+ctx.fillStyle =
+"white";
+ctx.font =
+"bold 22px Arial";
+ctx.fillText(
+"Puntos: " +
+breakoutPuntos,
+20,
+35
+);
+ctx.fillText(
+"Vidas: " +
+breakoutVidas,
+760,
+35
+);
+}
+function actualizarBreakout() {
+if (!juegoActivo)
+return;
+if (
+teclas["ArrowLeft"]
+) {
+breakoutPaleta.x -=
+9;
+}
+if (
+teclas["ArrowRight"]
+) {
+breakoutPaleta.x +=
+9;
+}
+breakoutPaleta.x =
+Math.max(
+0,
+Math.min(
+canvas.width -
+breakoutPaleta.width,
+breakoutPaleta.x
+)
+);
+breakoutPelota.x +=
+breakoutPelota.vx;
+breakoutPelota.y +=
+breakoutPelota.vy;
+if (
+breakoutPelota.x -
+breakoutPelota.radio <= 0 ||
+breakoutPelota.x +
+breakoutPelota.radio >=
+canvas.width
+) {
+breakoutPelota.vx *=
+-1;
+}
+if (
+breakoutPelota.y -
+breakoutPelota.radio <= 0
+) {
+breakoutPelota.vy =
+Math.abs(
+breakoutPelota.vy
+);
+}
+if (
+breakoutPelota.y +
+breakoutPelota.radio >=
+breakoutPaleta.y &&
+breakoutPelota.y -
+breakoutPelota.radio <=
+breakoutPaleta.y +
+breakoutPaleta.height &&
+breakoutPelota.x >=
+breakoutPaleta.x &&
+breakoutPelota.x <=
+breakoutPaleta.x +
+breakoutPaleta.width &&
+breakoutPelota.vy > 0
+) {
+breakoutPelota.y =
+breakoutPaleta.y -
+breakoutPelota.radio;
+breakoutPelota.vy =
+-Math.abs(
+breakoutPelota.vy
+);
+let posicion =
+(
+breakoutPelota.x -
+(
+breakoutPaleta.x +
+breakoutPaleta.width / 2
+)
+) /
+(
+breakoutPaleta.width / 2
+);
+breakoutPelota.vx =
+posicion * 7;
+}
+for (
+let bloque
+of breakoutBloques
+) {
+if (
+!bloque.activo
+)
+continue;
+if (
+breakoutPelota.x +
+breakoutPelota.radio >
+bloque.x &&
+breakoutPelota.x -
+breakoutPelota.radio <
+bloque.x +
+bloque.width &&
+breakoutPelota.y +
+breakoutPelota.radio >
+bloque.y &&
+breakoutPelota.y -
+breakoutPelota.radio <
+bloque.y +
+bloque.height
+) {
+bloque.activo =
+false;
+breakoutPuntos++;
+breakoutPelota.vy *=
+-1;
+break;
+}
+}
+let quedanBloques =
+breakoutBloques.some(
+bloque =>
+bloque.activo
+);
+if (
+!quedanBloques
+) {
+breakoutNivel++;
+if (
+breakoutNivel > 5
+) {
+terminarJuego(
+"¡GANASTE!",
+"Puntos: " +
+breakoutPuntos
+);
+return;
+}
+crearNivelBreakout();
+}
+if (
+breakoutPelota.y >
+canvas.height + 30
+) {
+breakoutVidas--;
+if (
+breakoutVidas <= 0
+) {
+terminarJuego(
+"GAME OVER",
+"Puntos: " +
+breakoutPuntos
+);
+return;
+}
+breakoutPelota.x =
+450;
+breakoutPelota.y =
+500;
+breakoutPelota.vx =
+Math.random() > 0.5
+? 4
+: -4;
+breakoutPelota.vy =
+-5;
+}
+dibujarBreakout();
+animationFrame =
+requestAnimationFrame(
+actualizarBreakout
+);
+}
+/* =========================================================
+FLAPPY BIRD
+========================================================= */
+let flappyY;
+let flappyVelocidadY;
+let flappyPuntos;
+let flappyTubos;
+let flappyFrame;
+let flappySpaceAnterior;
+function iniciarFlappy() {
+juegoActivo = true;
+flappyY = 300;
+flappyVelocidadY = 0;
+flappyPuntos = 0;
+flappyTubos = [];
+flappyFrame = 0;
+flappySpaceAnterior = false;
+flappyAngulo = 0;
+actualizarFlappy();
+}
+const flappySheet = new Image();
+flappySheet.src = "data:image/png;base64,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";
+const flappyFrames = [
+  [0,0,64,64],
+  [64,0,64,64],
+  [128,0,64,64],
+  [192,0,64,64],
+  [256,0,64,64],
+  [320,0,64,64]
+];
+let flappyAngulo = 0;
+function dibujarFlappy() {
+fondo();
+
+flappyTubos.forEach(function(tubo) {
+  let arriba = tubo.centro - tubo.hueco / 2;
+  let abajo = tubo.centro + tubo.hueco / 2;
+
+  // Tubos verdes.
+  ctx.fillStyle = "#1683ff";
+  ctx.fillRect(tubo.x, 0, 70, arriba);
+  ctx.fillRect(tubo.x - 5, arriba - 18, 80, 18);
+  ctx.fillRect(tubo.x, abajo, 70, 600 - abajo);
+  ctx.fillRect(tubo.x - 5, abajo, 80, 18);
+});
+
+// ===== PÁJARO ROJO — sprites reales + inclinación =====
+if (flappySheet.complete && flappySheet.naturalWidth > 0) {
+  const frame = flappyFrames[Math.floor(flappyFrame / 5) % flappyFrames.length];
+
+  // "/" al subir y "\" al caer.
+  const anguloObjetivo = Math.max(-0.48, Math.min(0.58, flappyVelocidadY * 0.055));
+  flappyAngulo += (anguloObjetivo - flappyAngulo) * 0.22;
+
+  ctx.save();
+  ctx.translate(130, flappyY);
+  ctx.rotate(flappyAngulo);
+  ctx.imageSmoothingEnabled = false;
+
+  // Cada sprite ocupa exactamente 64x64; no se recorta ni se inventa
+  // ningún borde, evitando los píxeles negros fantasma.
+  const tamano = 58;
+  ctx.drawImage(
+    flappySheet,
+    frame[0], frame[1], frame[2], frame[3],
+    -tamano / 2, -tamano / 2, tamano, tamano
+  );
+
+  ctx.restore();
+}
+
+
+ctx.textAlign = "center";
+ctx.fillStyle = "white";
+ctx.font = "bold 42px Arial";
+ctx.fillText(flappyPuntos, 450, 60);
+ctx.textAlign = "left";
+}
+function actualizarFlappy() {
+if (!juegoActivo)
+return;
+flappyFrame++;
+let espacio =
+teclas["Space"];
+if (
+espacio &&
+!flappySpaceAnterior
+) {
+flappyVelocidadY =
+-8.5;
+}
+flappySpaceAnterior =
+espacio;
+flappyVelocidadY +=
+0.42;
+flappyY +=
+flappyVelocidadY;
+if (
+flappyFrame % 105 === 0
+) {
+let hueco =
+175;
+let centro =
+130 +
+Math.random() *
+300;
+flappyTubos.push({
+x: 900,
+width: 70,
+centro: centro,
+hueco: hueco,
+pasado: false
+});
+}
+flappyTubos.forEach(
+function(tubo) {
+tubo.x -= 4.5;
+}
+);
+flappyTubos.forEach(
+function(tubo) {
+if (
+!tubo.pasado &&
+tubo.x +
+tubo.width <
+130
+) {
+tubo.pasado =
+true;
+flappyPuntos++;
+}
+}
+);
+flappyTubos =
+flappyTubos.filter(
+function(tubo) {
+return (
+tubo.x > -100
+);
+}
+);
+if (
+flappyY - 18 < 0 ||
+flappyY + 18 > 600
+) {
+terminarJuego(
+"GAME OVER",
+"Puntos: " +
+flappyPuntos
+);
+return;
+}
+for (
+let tubo
+of flappyTubos
+) {
+let arriba =
+tubo.centro -
+tubo.hueco / 2;
+let abajo =
+tubo.centro +
+tubo.hueco / 2;
+let chocaX =
+130 + 18 >
+tubo.x &&
+130 - 18 <
+tubo.x +
+tubo.width;
+let chocaY =
+flappyY - 18 <
+arriba ||
+flappyY + 18 >
+abajo;
+if (
+chocaX &&
+chocaY
+) {
+terminarJuego(
+"GAME OVER",
+"Puntos: " +
+flappyPuntos
+);
+return;
+}
+}
+dibujarFlappy();
+animationFrame =
+requestAnimationFrame(
+actualizarFlappy
+);
+}
+/* =========================================================
+              PENALES
+========================================================= */
+
+let penalesTurno = 1;
+let penalesGolesP1 = 0;
+let penalesGolesP2 = 0;
+let penalesRonda = 1;
+let penalesEstado = "esperando";
+let penalesDestinoX = 450;
+let penalesDestinoY = 210;
+let penalesArquero = null;
+let penalesPelota = null;
+let penalesMensaje = "CLICK EN EL ARCO PARA APUNTAR";
+let penalesTimeout = null;
+let penalesPalo = false;
+let penalesPaloCooldown = 0;
+let penalesUltimaPose = null;
+
+function iniciarPenales() {
+  juegoActivo = true;
+  penalesTurno = 1;
+  penalesGolesP1 = 0;
+  penalesGolesP2 = 0;
+  penalesRonda = 1;
+  penalesUltimaPose = null;
+  if (penalesTimeout) clearTimeout(penalesTimeout);
+  resetRondaPenales();
+
+  canvas.onmousedown = function(e) {
+    if (!juegoActivo || penalesEstado !== "esperando") return;
+    if (modoJuego === "cpu" && penalesTurno === 2) return;
+
+    const rect = canvas.getBoundingClientRect();
+    const scaleX = canvas.width / rect.width;
+    const scaleY = canvas.height / rect.height;
+    const x = (e.clientX - rect.left) * scaleX;
+    const y = (e.clientY - rect.top) * scaleY;
+
+    if (x < 250 || x > 650 || y < 150 || y > 330) return;
+    patearPenal(x, y);
+  };
+
+  actualizarPenales();
+
+  if (modoJuego === "cpu" && penalesTurno === 2) {
+    programarTiroCPUPenales();
+  }
+}
+
+function resetRondaPenales() {
+  penalesEstado = "esperando";
+  penalesPalo = false;
+  penalesPaloCooldown = 0;
+  penalesMensaje = "CLICK EN EL ARCO PARA APUNTAR";
+  penalesDestinoX = 450;
+  penalesDestinoY = 210;
+  penalesPelota = { x: 450, y: 525, r: 12, vx: 0, vy: 0, t: 0 };
+  penalesArquero = {
+    x: 450, y: 270,
+    targetX: 450, targetY: 270,
+    pose: "centro", targetPose: "centro", poseBlend: 1, diving: false
+  };
+}
+
+const PENALES_POSES = {
+  arribaIzq: {
+    x: 320, y: 225,
+    head: [-28,-28],
+    body: [[-17,-15,22,14]],
+    arms: [[-10,-12,-40,-31,12],[-7,-8,-29,4,11]],
+    hands: [[-43,-34],[-32,5]],
+    legs: [[20,13,43,27,14],[18,14,38,43,14]],
+    feet: [[48,30],[42,47]]
+  },
+
+  arribaCentro: {
+    x: 450, y: 245,
+    head: [0,-31],
+    body: [[0,-18,0,22]],
+    arms: [[-10,-12,-29,-1,12],[10,-12,29,-1,12]],
+    hands: [[-32,-3],[32,-3]],
+    legs: [[-8,21,-29,40,14],[8,21,29,40,14]],
+    feet: [[-34,44],[34,44]]
+  },
+
+  arribaDer: {
+    x: 580, y: 225,
+    head: [28,-28],
+    body: [[17,-15,-22,14]],
+    arms: [[10,-12,40,-31,12],[7,-8,29,4,11]],
+    hands: [[43,-34],[32,5]],
+    legs: [[-20,13,-43,27,14],[-18,14,-38,43,14]],
+    feet: [[-48,30],[-42,47]]
+  },
+
+  medioIzq: {
+    x: 325, y: 275,
+    head: [-29,-7],
+    body: [[-18,-4,25,13]],
+    arms: [[-11,-9,-44,-18,12],[-8,0,-31,11,11]],
+    hands: [[-48,-20],[-35,13]],
+    legs: [[23,12,49,20,14],[21,13,43,39,14]],
+    feet: [[54,22],[47,43]]
+  },
+
+  centro: {
+    x: 450, y: 270,
+    head: [0,-32],
+    body: [[0,-18,0,21]],
+    // SOLO en la pose inicial: brazos extendidos horizontalmente
+    // hacia izquierda y derecha, como un arquero cubriendo el arco.
+    arms: [[-9,-7,-38,-7,12],[9,-7,38,-7,12]],
+    hands: [[-41,-7],[41,-7]],
+    legs: [[-8,20,-28,37,14],[8,20,28,37,14]],
+    feet: [[-34,41],[34,41]]
+  },
+
+  medioDer: {
+    x: 575, y: 275,
+    head: [29,-7],
+    body: [[18,-4,-25,13]],
+    arms: [[11,-9,44,-18,12],[8,0,31,11,11]],
+    hands: [[48,-20],[35,13]],
+    legs: [[-23,12,-49,20,14],[-21,13,-43,39,14]],
+    feet: [[-54,22],[-47,43]]
+  },
+
+  abajoIzq: {
+    x: 325, y: 330,
+    head: [-30,8],
+    body: [[-18,3,27,10]],
+    arms: [[-12,1,-46,-4,12],[-10,6,-36,17,11]],
+    hands: [[-50,-6],[-40,20]],
+    legs: [[26,10,51,18,14],[24,11,47,31,14]],
+    feet: [[56,20],[51,34]]
+  },
+
+  abajoCentro: {
+    x: 450, y: 325,
+    head: [0,-13],
+    body: [[0,-2,0,27]],
+    arms: [[-10,7,-20,31,11],[9,7,20,31,11]],
+    hands: [[-21,34],[21,34]],
+    legs: [[-8,27,-27,45,14],[8,27,27,45,14]],
+    feet: [[-31,48],[31,48]]
+  },
+
+  abajoDer: {
+    x: 575, y: 330,
+    head: [30,8],
+    body: [[18,3,-27,10]],
+    arms: [[12,1,46,-4,12],[10,6,36,17,11]],
+    hands: [[50,-6],[40,20]],
+    legs: [[-26,10,-51,18,14],[-24,11,-47,31,14]],
+    feet: [[-56,20],[-51,34]]
+  }
+};
+
+const PENALES_POSE_KEYS = Object.keys(PENALES_POSES);
+
+function elegirMovimientoArqueroPenales() {
+  // Las poses de vuelo/laterales predominan claramente.
+  // Las tres posiciones centrales son poco frecuentes.
+  const pesos = {
+    arribaIzq: 17,
+    arribaCentro: 4,
+    arribaDer: 17,
+    medioIzq: 17,
+    centro: 2,
+    medioDer: 17,
+    abajoIzq: 16,
+    abajoCentro: 4,
+    abajoDer: 16
+  };
+
+  let candidatos = PENALES_POSE_KEYS.filter(k => k !== penalesUltimaPose);
+  if (!candidatos.length) candidatos = PENALES_POSE_KEYS.slice();
+
+  const total = candidatos.reduce((sum, k) => sum + pesos[k], 0);
+  let r = Math.random() * total;
+  let key = candidatos[candidatos.length - 1];
+
+  for (const k of candidatos) {
+    r -= pesos[k];
+    if (r <= 0) {
+      key = k;
+      break;
+    }
+  }
+
+  penalesUltimaPose = key;
+  return { ...PENALES_POSES[key], key };
+}
+
+function patearPenal(x, y) {
+  penalesDestinoX = x;
+  penalesDestinoY = y;
+  const dx = x - penalesPelota.x;
+  const dy = y - penalesPelota.y;
+  const dist = Math.hypot(dx, dy) || 1;
+  const speed = 18 + Math.min(8, dist / 120);
+  penalesPelota.vx = dx / dist * speed;
+  penalesPelota.vy = dy / dist * speed;
+  penalesPelota.t = 0;
+
+  const move = elegirMovimientoArqueroPenales(x, y);
+  penalesArquero.targetX = move.x;
+  penalesArquero.targetY = move.y;
+  penalesArquero.targetPose = move.key;
+  penalesArquero.poseBlend = 0;
+  penalesArquero.diving = move.key !== "centro";
+  penalesEstado = "animando";
+  penalesMensaje = "¡DISPARO!";
+}
+
+function programarTiroCPUPenales() {
+  if (!juegoActivo || modoJuego !== "cpu" || penalesTurno !== 2) return;
+  if (penalesTimeout) clearTimeout(penalesTimeout);
+  penalesTimeout = setTimeout(() => {
+    if (!juegoActivo || penalesEstado !== "esperando" || penalesTurno !== 2) return;
+    const targets = [
+      [285, 170], [320, 220], [390, 275], [450, 185],
+      [510, 275], [580, 220], [615, 170]
+    ];
+    const t = targets[Math.floor(Math.random() * targets.length)];
+    patearPenal(t[0], t[1]);
+  }, 650);
+}
+
+function puntoEnRectanguloRotadoPenales(px, py, cx, cy, w, h, angle, extra = 0) {
+  const dx = px - cx;
+  const dy = py - cy;
+  const cos = Math.cos(-angle);
+  const sin = Math.sin(-angle);
+  const localX = dx * cos - dy * sin;
+  const localY = dx * sin + dy * cos;
+  return Math.abs(localX) <= w / 2 + extra && Math.abs(localY) <= h / 2 + extra;
+}
+
+function puntoEnArqueroPenales(px, py) {
+  const k = penalesArquero;
+  const pose = PENALES_POSES[k.pose || "centro"];
+  if (!pose) return false;
+
+  const hit = (x1,y1,x2,y2,width) =>
+    distanciaPuntoSegmentoPenales(px,py,k.x+x1,k.y+y1,k.x+x2,k.y+y2) <= width + penalesPelota.r;
+
+  for (const seg of pose.body) if (hit(seg[0],seg[1],seg[2],seg[3],seg[4]/2)) return true;
+  for (const seg of pose.arms) if (hit(seg[0],seg[1],seg[2],seg[3],seg[4]/2)) return true;
+  for (const seg of pose.legs) if (hit(seg[0],seg[1],seg[2],seg[3],seg[4]/2)) return true;
+  const [hx,hy] = pose.head;
+  if (Math.hypot(px-(k.x+hx),py-(k.y+hy)) <= 12 + penalesPelota.r) return true;
+  for (const [hx2,hy2] of pose.hands) if (Math.hypot(px-(k.x+hx2),py-(k.y+hy2)) <= 9 + penalesPelota.r) return true;
+  for (const [fx,fy] of pose.feet) if (Math.hypot(px-(k.x+fx),py-(k.y+fy)) <= 8 + penalesPelota.r) return true;
+  return false;
+}
+
+function distanciaPuntoSegmentoPenales(px, py, ax, ay, bx, by) {
+  const dx = bx-ax, dy = by-ay;
+  const len2 = dx*dx + dy*dy;
+  const t = len2 ? Math.max(0, Math.min(1, ((px-ax)*dx+(py-ay)*dy)/len2)) : 0;
+  const cx = ax + t*dx, cy = ay + t*dy;
+  return Math.hypot(px-cx, py-cy);
+}
+
+function comprobarPaloPenales() {
+  const b = penalesPelota, r = b.r + 1;
+  const marco = [
+    [250,150,250,330], [650,150,650,330], [250,150,650,150]
+  ];
+  for (const [ax,ay,bx,by] of marco) {
+    if (distanciaPuntoSegmentoPenales(b.x,b.y,ax,ay,bx,by) <= r) {
+      const dx = b.x - (ax + bx)/2, dy = b.y - (ay + by)/2;
+      let nx = 0, ny = 0;
+      if (ax === bx) nx = b.x < ax ? -1 : 1;
+      else ny = b.y < ay ? -1 : 1;
+      const vn = b.vx*nx + b.vy*ny;
+      if (vn < 0) { b.vx -= 2*vn*nx; b.vy -= 2*vn*ny; }
+      b.x += nx*3; b.y += ny*3;
+      return true;
+    }
+  }
+  return false;
+}
+
+function actualizarPenales() {
+  if (!juegoActivo) return;
+
+  if (penalesEstado === "animando") {
+    penalesPelota.x += penalesPelota.vx;
+    penalesPelota.y += penalesPelota.vy;
+    penalesPelota.vx *= 0.96;
+    penalesPelota.vy *= 0.96;
+
+    penalesArquero.x += (penalesArquero.targetX - penalesArquero.x) * 0.20;
+    penalesArquero.y += (penalesArquero.targetY - penalesArquero.y) * 0.20;
+    penalesArquero.poseBlend = Math.min(1, (penalesArquero.poseBlend || 0) + 0.10);
+    if (penalesArquero.poseBlend > 0.55) penalesArquero.pose = penalesArquero.targetPose;
+
+    if (penalesPaloCooldown > 0) penalesPaloCooldown--;
+    if (!penalesPalo && penalesPaloCooldown === 0 && comprobarPaloPenales()) {
+      // Un palo no es automáticamente gol: la pelota rebota y la jugada continúa.
+      // Si después del rebote entra al arco, sí cuenta como gol.
+      penalesPalo = true;
+      penalesPaloCooldown = 12;
+      penalesMensaje = "🥅 ¡PALO!";
+    }
+
+    const dentroDelArco = penalesPelota.x > 250 + penalesPelota.r && penalesPelota.x < 650 - penalesPelota.r;
+    const cruzoLineaDeGol = penalesPelota.y <= 150 - penalesPelota.r && dentroDelArco;
+    const salioDelCampo = penalesPelota.x < 205 || penalesPelota.x > 695 || penalesPelota.y > 555 || penalesPelota.y < 90;
+    const llego = cruzoLineaDeGol || Math.hypot(penalesPelota.x - penalesDestinoX, penalesPelota.y - penalesDestinoY) < 12 || salioDelCampo;
+    if (llego) {
+      const atajado = puntoEnArqueroPenales(penalesPelota.x, penalesPelota.y);
+      const esGol = !salioDelCampo && (cruzoLineaDeGol || Math.hypot(penalesPelota.x - penalesDestinoX, penalesPelota.y - penalesDestinoY) < 12);
+      penalesEstado = "resultado";
+      penalesMensaje = atajado ? "🧤 ¡ATAJADO!" : (esGol ? "⚽ ¡GOOOOOOL!" : (penalesPalo ? "🥅 ¡PALO Y AFUERA!" : "⚽ ¡AFUERA!"));
+      if (!atajado && esGol) {
+        if (penalesTurno === 1) penalesGolesP1++;
+        else penalesGolesP2++;
+      }
+
+      penalesTimeout = setTimeout(() => {
+        if (!juegoActivo) return;
+        if (penalesTurno === 1) {
+          penalesTurno = 2;
+        } else {
+          penalesTurno = 1;
+          penalesRonda++;
+        }
+        if (penalesRonda > 5 && penalesGolesP1 !== penalesGolesP2) {
+          const ganador = penalesGolesP1 > penalesGolesP2
+            ? "¡GANADOR: P1!"
+            : (modoJuego === "cpu" ? "¡GANADOR: CPU!" : "¡GANADOR: P2!");
+          terminarJuego(ganador, `Marcador final: ${penalesGolesP1} - ${penalesGolesP2}`);
+        } else {
+          // Si quedan empatados después de las 5 rondas, no termina en empate:
+          // se juega muerte súbita de a una ronda por jugador hasta que haya diferencia.
+          if (penalesRonda > 5 && penalesGolesP1 === penalesGolesP2) {
+            penalesMensaje = "⚡ ¡MUERTE SÚBITA!";
+          }
+          resetRondaPenales();
+          if (modoJuego === "cpu" && penalesTurno === 2) programarTiroCPUPenales();
+        }
+      }, 1000);
+    }
+  }
+
+  dibujarPenales();
+  animationFrame = requestAnimationFrame(actualizarPenales);
+}
+
+function dibujarPenales() {
+  ctx.fillStyle = "#1f7f36"; ctx.fillRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle = "#238a3b"; ctx.fillRect(0,330,canvas.width,270);
+  ctx.strokeStyle = "rgba(255,255,255,0.16)"; ctx.lineWidth=2;
+  for(let x=0;x<900;x+=45){ctx.beginPath();ctx.moveTo(x,330);ctx.lineTo(x-100,600);ctx.stroke();}
+  ctx.strokeStyle="white";ctx.lineWidth=7;ctx.strokeRect(250,150,400,180);
+  if(penalesEstado==="esperando"){
+    ctx.strokeStyle="rgba(255,255,0,.9)";ctx.lineWidth=2;
+    ctx.beginPath();ctx.arc(penalesDestinoX,penalesDestinoY,14,0,Math.PI*2);ctx.stroke();
+  }
+
+  const k=penalesArquero;
+  const pose = PENALES_POSES[k.pose || "centro"] || PENALES_POSES.centro;
+
+  function segmento(seg, color, width) {
+    ctx.strokeStyle = color;
+    ctx.lineWidth = width;
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    ctx.beginPath();
+    ctx.moveTo(k.x + seg[0], k.y + seg[1]);
+    ctx.lineTo(k.x + seg[2], k.y + seg[3]);
+    ctx.stroke();
+  }
+
+  // Torso: siempre la misma longitud y grosor. Solo cambia su orientación.
+  for (const seg of pose.body) {
+    segmento(seg, "#2e8b45", 24);
+    segmento(seg, "#3aa653", 18);
+  }
+
+  // Brazos y piernas con articulación visible, como en la referencia.
+  for (const seg of pose.arms) segmento(seg, "#3aa653", seg[4]);
+  for (const seg of pose.legs) segmento(seg, "#24783a", seg[4]);
+
+  // Cuello y hombros para una silueta más natural en la postura inicial.
+  const hx = k.x + pose.head[0], hy = k.y + pose.head[1];
+  ctx.strokeStyle = "#2f7f3d";
+  ctx.lineWidth = 8;
+  ctx.lineCap = "round";
+  ctx.beginPath();
+  ctx.moveTo(hx, hy + 8);
+  ctx.lineTo(hx, hy + 14);
+  ctx.stroke();
+
+  // Cabeza.
+  ctx.fillStyle="#f0b48a";
+  ctx.beginPath();
+  ctx.arc(hx, hy, 11, 0, Math.PI*2);
+  ctx.fill();
+
+  // Guantes.
+  ctx.fillStyle="#f5f5f5";
+  for (const [gx,gy] of pose.hands) {
+    ctx.beginPath();
+    ctx.arc(k.x+gx,k.y+gy,9,0,Math.PI*2);
+    ctx.fill();
+  }
+
+  // Botines.
+  ctx.fillStyle="#151515";
+  for (const [fx,fy] of pose.feet) {
+    ctx.beginPath();
+    ctx.ellipse(k.x+fx,k.y+fy,10,5,0,0,Math.PI*2);
+    ctx.fill();
+  }
+
+  ctx.fillStyle="white";ctx.beginPath();ctx.arc(penalesPelota.x,penalesPelota.y,penalesPelota.r,0,Math.PI*2);ctx.fill();
+  ctx.font="bold 22px Arial";
+  ctx.fillStyle="white";
+  const rondaTexto = penalesRonda > 5 ? `Muerte súbita ${penalesRonda - 5}` : `Ronda ${penalesRonda}/5`;
+  ctx.fillText(`${rondaTexto}   P1: ${penalesGolesP1} - ${modoJuego==="cpu"?"CPU":"P2"}: ${penalesGolesP2}`,24,32);
+  ctx.font="16px Arial";ctx.fillText(penalesMensaje,24,58);
+  ctx.fillText(modoJuego==="cpu"&&penalesTurno===2?"La CPU está preparando el tiro...":"Hacé clic en una zona del arco para apuntar",24,82);
+}
+
+/* =========================================================
+              POOL
+========================================================= */
+
+let poolBolas = [];
+let poolTacoAngle = 0;
+let poolFuerza = 0;
+let poolCargando = false;
+let poolBolasEmbocadas = 0;
+const POOL_R = 11;
+const POOL_FRICTION = 0.992;
+const POOL_MIN_SPEED = 0.035;
+const POOL_MAX_SPEED = 100;
+const POOL_HUECO_R = 28;
+
+function iniciarPool() {
+  juegoActivo = true;
+  poolBolasEmbocadas = 0;
+  poolEstado = "jugando";
+  poolMensaje = "Embocá las bolas; la 8 debe ser la última.";
+  poolFuerza = 0;
+  poolCargando = false;
+  poolBolas = [{ x: 245, y: 300, vx: 0, vy: 0, color: "white", esBlanca: true, numero: 0 }];
+
+  const colores = ["yellow", "blue", "red", "purple", "orange", "green", "maroon", "black", "goldenrod", "cyan", "pink", "lime", "violet", "tomato", "teal"];
+  const startX = 600, startY = 300;
+  let n = 1;
+  const separacion = POOL_R * 2 + 0.8;
+  for (let fila = 0; fila < 5; fila++) {
+    const x = startX + fila * separacion * Math.sqrt(3) / 2;
+    const baseY = startY - fila * separacion / 2;
+    for (let j = 0; j <= fila; j++) {
+      poolBolas.push({ x, y: baseY + j * separacion, vx: 0, vy: 0, color: colores[(n - 1) % colores.length], esBlanca: false, numero: n++ });
+    }
+  }
+
+  canvas.onmousemove = function(e) {
+    const rect = canvas.getBoundingClientRect();
+    const mx = (e.clientX - rect.left) * canvas.width / rect.width;
+    const my = (e.clientY - rect.top) * canvas.height / rect.height;
+    const blanca = poolBolas.find(b => b.esBlanca);
+    if (blanca) poolTacoAngle = Math.atan2(my - blanca.y, mx - blanca.x);
+  };
+  canvas.onmousedown = function() {
+    const blanca = poolBolas.find(b => b.esBlanca);
+    if (!blanca || poolBolas.some(b => Math.hypot(b.vx, b.vy) > 0.15)) return;
+    poolCargando = true;
+    poolFuerza = 0;
+  };
+  canvas.onmouseup = function() {
+    if (!poolCargando) return;
+    poolCargando = false;
+    const blanca = poolBolas.find(b => b.esBlanca);
+    if (!blanca) return;
+    const fuerza = Math.max(4, poolFuerza);
+    blanca.vx = Math.cos(poolTacoAngle) * fuerza * 0.34;
+    blanca.vy = Math.sin(poolTacoAngle) * fuerza * 0.34;
+  };
+  canvas.onmouseleave = function() {
+    if (poolCargando) {
+      poolCargando = false;
+      poolFuerza = 0;
+    }
+  };
+
+  actualizarPool();
+}
+
+function normalizarVelocidadPool(b) {
+  const speed = Math.hypot(b.vx, b.vy);
+  if (speed < POOL_MIN_SPEED) {
+    b.vx = 0;
+    b.vy = 0;
+    return;
+  }
+
+  // Límite absoluto de velocidad del pool: 100.
+  if (speed > POOL_MAX_SPEED) {
+    const escala = POOL_MAX_SPEED / speed;
+    b.vx *= escala;
+    b.vy *= escala;
+  }
+}
+
+function embolsarPool(index) {
+  const b = poolBolas[index];
+  if (!b) return;
+  if (b.esBlanca) {
+    // Falta: la blanca vuelve a la zona de saque.
+    b.x = 245; b.y = 300; b.vx = 0; b.vy = 0;
+    poolMensaje = "Blanca embocada: vuelve a la zona de saque.";
+    return;
+  }
+
+  // La 8 solo se puede embocar cuando no queda ninguna otra bola de color.
+  if (b.numero === 8) {
+    const quedanOtras = poolBolas.some((p, i) => i !== index && !p.esBlanca && p.numero !== 8);
+    if (quedanOtras) {
+      poolEstado = "perdio";
+      poolMensaje = "¡PERDISTE! Embocaste la 8 antes de tiempo.";
+      terminarJuego("🎱 FALTA", poolMensaje);
+      return;
+    }
+    poolBolas.splice(index, 1);
+    poolEstado = "gano";
+    poolMensaje = "¡GANASTE! Embocaste la 8 como última bola.";
+    terminarJuego("🎱 ¡GANASTE!", poolMensaje);
+    return;
+  }
+
+  poolBolas.splice(index, 1);
+  poolBolasEmbocadas++;
+  const restantes = poolBolas.filter(p => !p.esBlanca && p.numero !== 8).length;
+  poolMensaje = restantes === 0 ? "¡Solo queda la 8! Ahora podés ganar." : `Bolas restantes antes de la 8: ${restantes}`;
+}
+
+function actualizarPool() {
+  if (!juegoActivo) return;
+  if (poolCargando) poolFuerza = Math.min(45, poolFuerza + 0.9);
+
+  for (const b of poolBolas) {
+    b.x += b.vx;
+    b.y += b.vy;
+    b.vx *= POOL_FRICTION;
+    b.vy *= POOL_FRICTION;
+    normalizarVelocidadPool(b);
+  }
+
+  const troneras = [
+    [50,48],[450,48],[850,48],
+    [50,552],[450,552],[850,552]
+  ];
+  // Primero comprobamos el hueco. El radio de captura es mayor que el de la bola
+  // para que la bola pueda entrar aunque no pase exactamente por el centro.
+  for (let i = poolBolas.length - 1; i >= 0; i--) {
+    const b = poolBolas[i];
+    if (troneras.some(([hx,hy]) => {
+      const esquina = (hx === 50 || hx === 850) && (hy === 48 || hy === 552);
+      const radio = esquina ? 34 : POOL_HUECO_R;
+      return Math.hypot(b.x-hx,b.y-hy) < radio;
+    })) {
+      embolsarPool(i);
+      if (!juegoActivo) return;
+    }
+  }
+
+  const left = 58, right = 842, top = 58, bottom = 542;
+  for (const b of poolBolas) {
+    // Dejamos una abertura en cada tronera para que la bola pueda atravesar el borde.
+    const cercaHuecoSuperior = troneras.some(([hx,hy]) => hy === 48 && Math.abs(b.x-hx) < POOL_HUECO_R + 16);
+    const cercaHuecoInferior = troneras.some(([hx,hy]) => hy === 552 && Math.abs(b.x-hx) < POOL_HUECO_R + 16);
+    const cercaHuecoIzquierdo = troneras.some(([hx,hy]) => hx === 50 && Math.abs(b.y-hy) < POOL_HUECO_R + 16);
+    const cercaHuecoDerecho = troneras.some(([hx,hy]) => hx === 850 && Math.abs(b.y-hy) < POOL_HUECO_R + 16);
+    if (!cercaHuecoIzquierdo && b.x - POOL_R < left) { b.x = left + POOL_R; b.vx = Math.abs(b.vx); }
+    if (!cercaHuecoDerecho && b.x + POOL_R > right) { b.x = right - POOL_R; b.vx = -Math.abs(b.vx); }
+    if (!cercaHuecoSuperior && b.y - POOL_R < top) { b.y = top + POOL_R; b.vy = Math.abs(b.vy); }
+    if (!cercaHuecoInferior && b.y + POOL_R > bottom) { b.y = bottom - POOL_R; b.vy = -Math.abs(b.vy); }
+  }
+
+  // Colisiones de discos: separación posicional + impulso elástico.
+  for (let i = 0; i < poolBolas.length; i++) {
+    for (let j = i + 1; j < poolBolas.length; j++) {
+      const a = poolBolas[i], b = poolBolas[j];
+      let dx = b.x - a.x, dy = b.y - a.y;
+      let dist = Math.hypot(dx, dy);
+      const minDist = POOL_R * 2;
+      if (dist === 0) { dx = minDist; dy = 0; dist = minDist; }
+      if (dist < minDist) {
+        const nx = dx / dist, ny = dy / dist;
+        const overlap = minDist - dist;
+        a.x -= nx * overlap * 0.5; a.y -= ny * overlap * 0.5;
+        b.x += nx * overlap * 0.5; b.y += ny * overlap * 0.5;
+        const rvx = b.vx - a.vx, rvy = b.vy - a.vy;
+        const velNormal = rvx * nx + rvy * ny;
+        if (velNormal < 0) {
+          const impulse = -(1 + 0.96) * velNormal / 2;
+          a.vx -= impulse * nx; a.vy -= impulse * ny;
+          b.vx += impulse * nx; b.vy += impulse * ny;
+        }
+      }
+    }
+  }
+
+  dibujarPool();
+  animationFrame = requestAnimationFrame(actualizarPool);
+}
+
+function dibujarPool() {
+  // ===== POOL: diseño fiel a la referencia enviada =====
+  // Mesa ancha, fondo azul oscuro, madera marrón, paño verde,
+  // cojines verdes angulados y seis troneras circulares.
+
+  ctx.fillStyle = "#071a2d";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  const X = 18, Y = 17, W = 864, H = 566;
+  const pockets = [
+    [50,48], [450,48], [850,48],
+    [50,552], [450,552], [850,552]
+  ];
+
+  // Sombra.
+  ctx.fillStyle = "rgba(0,0,0,.42)";
+  ctx.beginPath();
+  ctx.roundRect(X + 7, Y + 8, W, H, 10);
+  ctx.fill();
+
+  // Marco exterior de madera.
+  const wood = ctx.createLinearGradient(0, Y, 0, Y + H);
+  wood.addColorStop(0, "#7d3d18");
+  wood.addColorStop(.18, "#a45725");
+  wood.addColorStop(.48, "#7a3918");
+  wood.addColorStop(.82, "#a45725");
+  wood.addColorStop(1, "#713516");
+
+  ctx.fillStyle = wood;
+  ctx.beginPath();
+  ctx.roundRect(X, Y, W, H, 9);
+  ctx.fill();
+
+  // Franja interior oscura.
+  ctx.fillStyle = "#542710";
+  ctx.fillRect(28, 28, 844, 544);
+
+  // Vetado típico de la madera.
+  ctx.strokeStyle = "rgba(43,18,7,.5)";
+  ctx.lineWidth = 2;
+  for (let x = 85; x < 850; x += 105) {
+    ctx.beginPath();
+    ctx.moveTo(x, 27);
+    ctx.lineTo(x + 45, 48);
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(x + 12, 552);
+    ctx.lineTo(x + 58, 575);
+    ctx.stroke();
+  }
+
+  // Paño verde.
+  const cloth = ctx.createLinearGradient(0, 43, 0, 558);
+  cloth.addColorStop(0, "#1a8146");
+  cloth.addColorStop(.5, "#187842");
+  cloth.addColorStop(1, "#146a39");
+  ctx.fillStyle = cloth;
+  ctx.fillRect(53, 43, 794, 515);
+
+  // Textura horizontal muy sutil.
+  ctx.fillStyle = "rgba(255,255,255,.022)";
+  for (let y = 50; y < 555; y += 9) {
+    ctx.fillRect(58, y, 784, 1);
+  }
+
+  // ===== RIELES VERDES — GEOMETRÍA DE LA REFERENCIA =====
+  // En las troneras centrales, los dos extremos son espejos:
+  // izquierda "\" y derecha "/". No se duplica la misma diagonal.
+
+  const RAIL = "#19743e";
+  const DARK = "#0a4727";
+
+  // Los extremos de cada cojín se acercan a la tronera.
+  const railPolys = [
+    // arriba: hacia la tronera central
+    [[88,43],[445,43],[414,68],[114,68]],
+    [[486,43],[812,43],[836,68],[514,68]],
+
+    // abajo: espejo del lado superior
+    [[114,532],[414,532],[445,557],[88,557]],
+    [[486,557],[514,532],[812,532],[836,557]],
+
+    // esquinas laterales
+    [[53,88],[78,112],[78,488],[53,512]],
+    [[847,88],[822,112],[822,488],[847,512]]
+  ];
+
+  ctx.fillStyle = RAIL;
+  railPolys.forEach(poly => {
+    ctx.beginPath();
+    poly.forEach(([x,y],i) => i ? ctx.lineTo(x,y) : ctx.moveTo(x,y));
+    ctx.closePath();
+    ctx.fill();
+  });
+
+  // Diagonales reales de los 6 huecos.
+  // Las dos de cada hueco NO tienen la misma orientación:
+  // se espejan para formar correctamente la abertura.
+  const diagonals = [
+    // esquina superior izquierda
+    [[88,43],[114,68]],
+    [[53,88],[78,112]],
+
+    // hueco superior central: izquierda /, derecha \\ 
+    [[386,68],[417,43]],
+    [[486,43],[514,68]],
+
+    // esquina superior derecha
+    [[812,43],[786,68]],
+    [[847,88],[822,112]],
+
+    // esquina inferior izquierda
+    [[114,532],[88,557]],
+    [[53,512],[78,488]],
+
+    // hueco inferior central: "/" + "\"
+    [[386,532],[417,557]],
+    [[486,557],[514,532]],
+
+    // esquina inferior derecha
+    [[786,532],[812,557]],
+    [[847,512],[822,488]]
+  ];
+
+  // ===== SOMBRAS DE LOS BISELES =====
+  // Se conserva la sombra de TODAS las diagonales, incluidas las esquinas.
+  // No se agrega una segunda sombra delante de cada diagonal: cada bisel
+  // tiene una sola franja de sombra detrás y su línea oscura encima.
+
+  diagonals.forEach(([p1,p2], i) => {
+    const dx = p2[0] - p1[0];
+    const dy = p2[1] - p1[1];
+    const len = Math.hypot(dx,dy);
+    let nx = -dy / len;
+    let ny = dx / len;
+
+    // Hacia el paño verde.
+    const side = i < 6 ? -1 : 1;
+    nx *= side;
+    ny *= side;
+
+    const offset = 1.5;
+    const width = 6;
+
+    // ÚNICA sombra del bisel.
+    ctx.fillStyle = "rgba(0,0,0,.42)";
+    ctx.beginPath();
+    ctx.moveTo(p1[0] + nx*offset, p1[1] + ny*offset);
+    ctx.lineTo(p2[0] + nx*offset, p2[1] + ny*offset);
+    ctx.lineTo(p2[0] + nx*(offset+width), p2[1] + ny*(offset+width));
+    ctx.lineTo(p1[0] + nx*(offset+width), p1[1] + ny*(offset+width));
+    ctx.closePath();
+    ctx.fill();
+
+    // La diagonal queda encima de su sombra.
+    ctx.strokeStyle = "rgba(0,0,0,.70)";
+    ctx.lineWidth = 3;
+    ctx.lineCap = "butt";
+    ctx.beginPath();
+    ctx.moveTo(p1[0], p1[1]);
+    ctx.lineTo(p2[0], p2[1]);
+    ctx.stroke();
+  });
+
+  // Borde oscuro interior de los cojines.
+  ctx.lineWidth = 4;
+  ctx.beginPath();
+  ctx.moveTo(114,68); ctx.lineTo(445,68);
+  ctx.moveTo(458,68); ctx.lineTo(786,68);
+  ctx.moveTo(114,532); ctx.lineTo(442,532);
+  ctx.moveTo(458,532); ctx.lineTo(786,532);
+  ctx.moveTo(78,112); ctx.lineTo(78,488);
+  ctx.moveTo(822,112); ctx.lineTo(822,488);
+  ctx.stroke();
+
+  // Pequeños remates de madera visibles en los bordes.
+  ctx.fillStyle = "#b36b2c";
+  ctx.fillRect(30, 29, 840, 7);
+  ctx.fillRect(30, 565, 840, 7);
+
+  // Aros dorados de las seis troneras.
+  ctx.fillStyle = "#d0a13c";
+  ctx.strokeStyle = "#775117";
+  ctx.lineWidth = 2;
+
+  pockets.forEach(([x,y]) => {
+    ctx.beginPath();
+    ctx.arc(x, y, 38, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+  });
+
+  // Troneras negras profundas.
+  pockets.forEach(([x,y]) => {
+    ctx.fillStyle = "#090909";
+    ctx.beginPath();
+    ctx.arc(x, y, 31, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = "#000";
+    ctx.beginPath();
+    ctx.arc(x, y, 25, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.strokeStyle = "#302617";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+  });
+
+  // Tornillos/remaches de la referencia.
+  ctx.fillStyle = "#d0a13c";
+  [[220,28],[680,28],[220,570],[680,570]].forEach(([x,y]) => {
+    ctx.beginPath();
+    ctx.arc(x,y,3.5,0,Math.PI*2);
+    ctx.fill();
+  });
+
+  // Bolas.
+  for (const b of poolBolas) {
+    ctx.fillStyle = "rgba(0,0,0,.24)";
+    ctx.beginPath();
+    ctx.arc(b.x + 2, b.y + 3, POOL_R + 1, 0, Math.PI * 2);
+    ctx.fill();
+
+    const g = ctx.createRadialGradient(
+      b.x - 4, b.y - 5, 1,
+      b.x, b.y, POOL_R * 1.25
+    );
+    g.addColorStop(0, "#fff");
+    g.addColorStop(.18, b.esBlanca ? "#fff" : b.color);
+    g.addColorStop(.86, b.esBlanca ? "#d8d8d8" : b.color);
+    g.addColorStop(1, "#333");
+
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(b.x, b.y, POOL_R, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.strokeStyle = "rgba(0,0,0,.45)";
+    ctx.lineWidth = 1;
+    ctx.stroke();
+
+    if (!b.esBlanca) {
+      ctx.fillStyle = "#fff";
+      ctx.beginPath();
+      ctx.arc(b.x, b.y, 6, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = "#111";
+      ctx.font = "bold 8px Arial";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(b.numero, b.x, b.y);
+    }
+  }
+
+  // Taco.
+  const blanca = poolBolas.find(b => b.esBlanca);
+  if (blanca && Math.hypot(blanca.vx, blanca.vy) < 0.15) {
+    const largo = 165 + poolFuerza * 3;
+    const dx = Math.cos(poolTacoAngle);
+    const dy = Math.sin(poolTacoAngle);
+
+    ctx.lineCap = "round";
+    ctx.strokeStyle = "#d7a64b";
+    ctx.lineWidth = 7;
+    ctx.beginPath();
+    ctx.moveTo(blanca.x - dx * (20 + poolFuerza), blanca.y - dy * (20 + poolFuerza));
+    ctx.lineTo(blanca.x - dx * largo, blanca.y - dy * largo);
+    ctx.stroke();
+
+    ctx.strokeStyle = "#7b3215";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(blanca.x - dx * 38, blanca.y - dy * 38);
+    ctx.lineTo(blanca.x - dx * largo, blanca.y - dy * largo);
+    ctx.stroke();
+    ctx.lineCap = "butt";
+  }
+
+  ctx.fillStyle = "white";
+  ctx.font = "bold 18px Arial";
+  ctx.textAlign = "left";
+  ctx.textBaseline = "alphabetic";
+  ctx.fillText(`Embocadas: ${poolBolasEmbocadas} | Potencia: ${Math.round(poolFuerza)}`, 20, 30);
+  ctx.font = "bold 16px Arial";
+  ctx.fillText(poolMensaje, 20, 54);
+}
+
+
+/* =========================================================
+              SUMO
+========================================================= */
+
+let sumoJugadores = [];
+const SUMO_CENTRO_X = 450;
+const SUMO_CENTRO_Y = 320;
+const SUMO_RING_R = 220;
+const SUMO_PLAYER_R = 24;
+
+function iniciarSumo() {
+  juegoActivo = true;
+  sumoJugadores = [];
+  const configs = [
+    { x: 355, y: 270, color: "#1683ff", keys: ["w","s","a","d"] },
+    { x: 545, y: 270, color: "#ff3030", keys: ["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"] },
+    { x: 355, y: 370, color: "#2ed573", keys: ["i","k","j","l"] },
+    { x: 545, y: 370, color: "#ffa502", keys: ["8","5","4","6"] }
+  ];
+  // 1 jugador = P1 + 1 CPU. Con 2, 3 o 4 jugadores no hay CPU.
+  const cantidad = sumoCantJugadores === 1 ? 2 : sumoCantJugadores;
+  for (let i = 0; i < cantidad; i++) {
+    sumoJugadores.push({
+      id: i + 1,
+      x: configs[i].x, y: configs[i].y,
+      vx: 0, vy: 0,
+      color: configs[i].color,
+      keys: configs[i].keys,
+      esHumano: sumoCantJugadores !== 1 || i === 0,
+      vivo: true,
+      aiCooldown: 0
+    });
+  }
+  actualizarSumo();
+}
+
+function actualizarSumo() {
+  if (!juegoActivo) return;
+
+  for (const j of sumoJugadores) {
+    if (!j.vivo) continue;
+    if (j.esHumano) {
+      if (teclas[j.keys[0]] || teclas[j.keys[0].toUpperCase()]) j.vy -= 0.68;
+      if (teclas[j.keys[1]] || teclas[j.keys[1].toUpperCase()]) j.vy += 0.68;
+      if (teclas[j.keys[2]] || teclas[j.keys[2].toUpperCase()]) j.vx -= 0.68;
+      if (teclas[j.keys[3]] || teclas[j.keys[3].toUpperCase()]) j.vx += 0.68;
+    } else {
+      const vivos = sumoJugadores.filter(p => p.vivo && p.id !== j.id);
+      if (vivos.length) {
+        let objetivo = vivos.reduce((best, p) => {
+          const d = Math.hypot(p.x-j.x,p.y-j.y);
+          return !best || d < best.d ? {p,d} : best;
+        }, null).p;
+        let dx = objetivo.x - j.x, dy = objetivo.y - j.y;
+        const d = Math.hypot(dx,dy) || 1;
+        // La IA intenta empujar, pero evita salir del borde.
+        const borde = Math.hypot(j.x-SUMO_CENTRO_X,j.y-SUMO_CENTRO_Y);
+        const centroBias = borde > SUMO_RING_R - 65 ? 1.5 : 0;
+        j.vx += dx/d * 0.28 + (SUMO_CENTRO_X-j.x)/Math.max(1,borde) * centroBias;
+        j.vy += dy/d * 0.28 + (SUMO_CENTRO_Y-j.y)/Math.max(1,borde) * centroBias;
+      }
+    }
+
+    const maxSpeed = 6.8;
+    const speed = Math.hypot(j.vx,j.vy);
+    if (speed > maxSpeed) { j.vx = j.vx/speed*maxSpeed; j.vy = j.vy/speed*maxSpeed; }
+    j.x += j.vx;
+    j.y += j.vy;
+    j.vx *= 0.91;
+    j.vy *= 0.91;
+  }
+
+  // Colisión de Sumo:
+  // cuando uno toca a otro mientras avanza hacia él, SOLO el jugador
+  // que recibe el contacto es empujado. El que empuja conserva su
+  // posición y velocidad, evitando que ambos se atraviesen.
+  for (let i = 0; i < sumoJugadores.length; i++) {
+    for (let k = i + 1; k < sumoJugadores.length; k++) {
+      const a = sumoJugadores[i], b = sumoJugadores[k];
+      if (!a.vivo || !b.vivo) continue;
+
+      let dx = b.x - a.x, dy = b.y - a.y;
+      let dist = Math.hypot(dx, dy);
+      const minDist = SUMO_PLAYER_R * 2;
+
+      if (dist === 0) {
+        dx = 1; dy = 0; dist = 1;
+      }
+
+      if (dist <= minDist) {
+        const nx = dx / dist, ny = dy / dist;
+
+        // Velocidad de cada uno en dirección al otro.
+        const aHaciaB = a.vx * nx + a.vy * ny;
+        const bHaciaA = -(b.vx * nx + b.vy * ny);
+
+        let empujador = null;
+        let objetivo = null;
+        let fuerza = 0;
+
+        // Elegimos quién realmente está entrando en el otro.
+        if (aHaciaB > 0.12 && aHaciaB >= bHaciaA) {
+          empujador = a;
+          objetivo = b;
+          fuerza = aHaciaB;
+        } else if (bHaciaA > 0.12) {
+          empujador = b;
+          objetivo = a;
+          fuerza = bHaciaA;
+        }
+
+        // Evitar que se atraviesen: solo recolocamos al que recibe.
+        const overlap = minDist - dist;
+        if (objetivo) {
+          const signo = objetivo === b ? 1 : -1;
+          objetivo.x += nx * overlap * signo;
+          objetivo.y += ny * overlap * signo;
+
+          // Empuje corto y progresivo; el atacante no pierde velocidad.
+          const push = Math.min(4.2, 1.25 + fuerza * 0.65);
+          objetivo.vx += nx * push * signo;
+          objetivo.vy += ny * push * signo;
+        } else {
+          // Si ambos están casi quietos, solo se separan para que no se atraviesen.
+          // El desplazamiento se reparte mínimamente.
+          const half = overlap * 0.5;
+          a.x -= nx * half;
+          a.y -= ny * half;
+          b.x += nx * half;
+          b.y += ny * half;
+        }
+      }
+    }
+  }
+
+  for (const j of sumoJugadores) {
+    if (!j.vivo) continue;
+    const dist = Math.hypot(j.x-SUMO_CENTRO_X,j.y-SUMO_CENTRO_Y);
+    if (dist > SUMO_RING_R - SUMO_PLAYER_R + 4) j.vivo = false;
+  }
+
+  const vivos = sumoJugadores.filter(j => j.vivo);
+  if (vivos.length <= 1) {
+    const ganador = vivos.length ? `¡JUGADOR ${vivos[0].id} GANA!` : "¡TODOS FUERA!";
+    terminarJuego("FIN DEL SUMO", ganador);
+    return;
+  }
+
+  dibujarSumo();
+  animationFrame = requestAnimationFrame(actualizarSumo);
+}
+
+function dibujarSumo() {
+  fondo();
+  ctx.fillStyle = "#8b5a2b";
+  ctx.fillRect(0,0,900,600);
+  ctx.fillStyle = "#d2b48c";
+  ctx.beginPath(); ctx.arc(SUMO_CENTRO_X,SUMO_CENTRO_Y,SUMO_RING_R,0,Math.PI*2); ctx.fill();
+  ctx.strokeStyle = "#8f1d1d"; ctx.lineWidth = 10; ctx.stroke();
+  ctx.strokeStyle = "rgba(255,255,255,0.22)"; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.arc(SUMO_CENTRO_X,SUMO_CENTRO_Y,SUMO_RING_R-SUMO_PLAYER_R,0,Math.PI*2); ctx.stroke();
+
+  for (const j of sumoJugadores) {
+    if (!j.vivo) continue;
+    ctx.fillStyle = j.color;
+    ctx.beginPath(); ctx.arc(j.x,j.y,SUMO_PLAYER_R,0,Math.PI*2); ctx.fill();
+    ctx.strokeStyle = "white"; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = "white"; ctx.font = "bold 15px Arial"; ctx.textAlign = "center";
+    ctx.fillText("P"+j.id,j.x,j.y+5);
+  }
+  ctx.textAlign = "left";
+  ctx.fillStyle = "white"; ctx.font = "bold 18px Arial";
+  ctx.fillText("P1: WASD   |   P2: Flechas",20,30);
+  ctx.font = "14px Arial";
+  ctx.fillText("Empujá al rival hasta que salga completamente del ring",20,52);
+}
+
+
+/* =========================================================
+              AJEDREZ
+========================================================= */
+
+let ajedrezTablero = [];
+let ajedrezSeleccion = null;
+let ajedrezTurno = "W";
+let ajedrezMovimientos = [];
+let ajedrezMensaje = "";
+const AJEDREZ_OX = 210, AJEDREZ_OY = 60, AJEDREZ_SIZE = 60;
+
+function iniciarAjedrez() {
+  juegoActivo = true;
+  ajedrezSeleccion = null;
+  ajedrezMovimientos = [];
+  ajedrezTurno = "W";
+  ajedrezMensaje = "";
+  ajedrezTablero = [
+    ["r","n","b","q","k","b","n","r"],
+    ["p","p","p","p","p","p","p","p"],
+    ["","","","","","","",""],
+    ["","","","","","","",""],
+    ["","","","","","","",""],
+    ["","","","","","","",""],
+    ["P","P","P","P","P","P","P","P"],
+    ["R","N","B","Q","K","B","N","R"]
+  ];
+
+  canvas.onmousedown = function(e) {
+    if (!juegoActivo || (modoJuego === "cpu" && ajedrezTurno === "B")) return;
+    const rect = canvas.getBoundingClientRect();
+    const x = (e.clientX - rect.left) * canvas.width / rect.width;
+    const y = (e.clientY - rect.top) * canvas.height / rect.height;
+    const c = Math.floor((x - AJEDREZ_OX) / AJEDREZ_SIZE);
+    const f = Math.floor((y - AJEDREZ_OY) / AJEDREZ_SIZE);
+    if (f < 0 || f >= 8 || c < 0 || c >= 8) return;
+    clickAjedrez(f,c);
+  };
+  actualizarAjedrez();
+}
+
+function colorPiezaAjedrez(p) { return p && p === p.toUpperCase() ? "W" : "B"; }
+function dentroAjedrez(f,c) { return f>=0 && f<8 && c>=0 && c<8; }
+function enemigoAjedrez(p,color) { return p !== "" && colorPiezaAjedrez(p) !== color; }
+function aliadoAjedrez(p,color) { return p !== "" && colorPiezaAjedrez(p) === color; }
+
+function caminoLibreAjedrez(f,c,df,dc) {
+  let ff=f+Math.sign(df), cc=c+Math.sign(dc);
+  while (ff !== df || cc !== dc) {
+    if (ajedrezTablero[ff][cc] !== "") return false;
+    ff += Math.sign(df); cc += Math.sign(dc);
+  }
+  return true;
+}
+
+function movimientosPseudoAjedrez(f,c, tablero=ajedrezTablero) {
+  const p=tablero[f][c]; if (!p) return [];
+  const color=colorPiezaAjedrez(p), tipo=p.toLowerCase(), out=[];
+  const add=(nf,nc)=>{
+    if (!dentroAjedrez(nf,nc)) return;
+    const q=tablero[nf][nc];
+    if (!aliadoAjedrez(q,color)) out.push({f:nf,c:nc});
+  };
+  if (tipo === "p") {
+    const dir=color==="W"?-1:1, inicio=color==="W"?6:1;
+    if (dentroAjedrez(f+dir,c) && tablero[f+dir][c]==="") {
+      out.push({f:f+dir,c});
+      if (f===inicio && tablero[f+2*dir][c]==="") out.push({f:f+2*dir,c});
+    }
+    for (const dc of [-1,1]) if (dentroAjedrez(f+dir,c+dc) && enemigoAjedrez(tablero[f+dir][c+dc],color)) out.push({f:f+dir,c:c+dc});
+  } else if (tipo === "n") {
+    [[2,1],[2,-1],[-2,1],[-2,-1],[1,2],[1,-2],[-1,2],[-1,-2]].forEach(([df,dc])=>add(f+df,c+dc));
+  } else if (tipo === "k") {
+    for(let df=-1;df<=1;df++) for(let dc=-1;dc<=1;dc++) if(df||dc) add(f+df,c+dc);
+  } else {
+    const dirs=[];
+    if (tipo==="r" || tipo==="q") dirs.push([1,0],[-1,0],[0,1],[0,-1]);
+    if (tipo==="b" || tipo==="q") dirs.push([1,1],[1,-1],[-1,1],[-1,-1]);
+    for(const [df,dc] of dirs){
+      let nf=f+df,nc=c+dc;
+      while(dentroAjedrez(nf,nc)){
+        if(tablero[nf][nc]==="") out.push({f:nf,c:nc});
+        else { if(enemigoAjedrez(tablero[nf][nc],color)) out.push({f:nf,c:nc}); break; }
+        nf+=df; nc+=dc;
+      }
+    }
+  }
+  return out;
+}
+
+function clonarTableroAjedrez(tablero) { return tablero.map(row=>row.slice()); }
+function aplicarMovimientoTableroAjedrez(tablero,from,to){ const p=tablero[from.f][from.c]; tablero[to.f][to.c]=p; tablero[from.f][from.c]=""; if(p.toLowerCase()==="p" && (to.f===0 || to.f===7)) tablero[to.f][to.c]=p==="P"?"Q":"q"; }
+function reyAjedrez(tablero,color){ for(let f=0;f<8;f++) for(let c=0;c<8;c++) if(tablero[f][c]===(color==="W"?"K":"k")) return {f,c}; return null; }
+function casillaAtacadaAjedrez(tablero,f,c,porColor){
+  for(let ff=0;ff<8;ff++) for(let cc=0;cc<8;cc++){
+    const p=tablero[ff][cc]; if(!p || colorPiezaAjedrez(p)!==porColor) continue;
+    if(p.toLowerCase()==="p"){
+      const dir=porColor==="W"?-1:1;
+      if(ff+dir===f && Math.abs(cc-c)===1) return true;
+    } else if(movimientosPseudoAjedrez(ff,cc,tablero).some(m=>m.f===f&&m.c===c)) return true;
+  }
+  return false;
+}
+function enJaqueAjedrez(tablero,color){ const r=reyAjedrez(tablero,color); return r ? casillaAtacadaAjedrez(tablero,r.f,r.c,color==="W"?"B":"W") : true; }
+function movimientosLegalesAjedrez(f,c){
+  const p=ajedrezTablero[f][c]; if(!p || colorPiezaAjedrez(p)!==ajedrezTurno) return [];
+  const color=ajedrezTurno, out=[];
+  for(const to of movimientosPseudoAjedrez(f,c)){
+    const copy=clonarTableroAjedrez(ajedrezTablero); aplicarMovimientoTableroAjedrez(copy,{f,c},to);
+    if(!enJaqueAjedrez(copy,color)) out.push(to);
+  }
+  return out;
+}
+function todasLasLegalesAjedrez(color){
+  const prev=ajedrezTurno; ajedrezTurno=color; const out=[];
+  for(let f=0;f<8;f++) for(let c=0;c<8;c++) if(ajedrezTablero[f][c] && colorPiezaAjedrez(ajedrezTablero[f][c])===color) for(const to of movimientosLegalesAjedrez(f,c)) out.push({from:{f,c},to});
+  ajedrezTurno=prev; return out;
+}
+
+function clickAjedrez(f,c){
+  const p=ajedrezTablero[f][c];
+  if(ajedrezSeleccion){
+    const valido=ajedrezMovimientos.some(m=>m.f===f&&m.c===c);
+    if(valido){
+      aplicarMovimientoTableroAjedrez(ajedrezTablero,ajedrezSeleccion,{f,c});
+      ajedrezSeleccion=null; ajedrezMovimientos=[];
+      ajedrezTurno=ajedrezTurno==="W"?"B":"W";
+      if(comprobarFinAjedrez()) return;
+      if(modoJuego==="cpu" && ajedrezTurno==="B") setTimeout(movimientoCPUAjedrez,450);
+      return;
+    }
+    if(p && colorPiezaAjedrez(p)===ajedrezTurno){ ajedrezSeleccion={f,c}; ajedrezMovimientos=movimientosLegalesAjedrez(f,c); return; }
+    ajedrezSeleccion=null; ajedrezMovimientos=[]; return;
+  }
+  if(p && colorPiezaAjedrez(p)===ajedrezTurno){ ajedrezSeleccion={f,c}; ajedrezMovimientos=movimientosLegalesAjedrez(f,c); }
+}
+
+function movimientoCPUAjedrez(){
+  if(!juegoActivo || modoJuego!=="cpu" || ajedrezTurno!=="B") return;
+  const moves=todasLasLegalesAjedrez("B");
+  if(!moves.length){ comprobarFinAjedrez(); return; }
+  // Prioriza capturas y, si no hay, elige un movimiento legal al azar.
+  const capturas=moves.filter(m=>ajedrezTablero[m.to.f][m.to.c]!=="");
+  const pool=capturas.length?capturas:moves;
+  const mov=pool[Math.floor(Math.random()*pool.length)];
+  aplicarMovimientoTableroAjedrez(ajedrezTablero,mov.from,mov.to);
+  ajedrezTurno="W";
+  comprobarFinAjedrez();
+}
+
+function comprobarFinAjedrez(){
+  const reyW=reyAjedrez(ajedrezTablero,"W"), reyB=reyAjedrez(ajedrezTablero,"B");
+  if(!reyW || !reyB){ terminarJuego(!reyW?"¡NEGRAS GANAN!":"¡BLANCAS GANAN!","El rey fue capturado."); return true; }
+  const legales=todasLasLegalesAjedrez(ajedrezTurno);
+  if(!legales.length){
+    const jaque=enJaqueAjedrez(ajedrezTablero,ajedrezTurno);
+    terminarJuego(jaque?"JAQUE MATE":"TABLAS",jaque?(ajedrezTurno==="W"?"Ganan las negras.":"Ganan las blancas."):"No hay movimientos legales.");
+    return true;
+  }
+  return false;
+}
+
+function actualizarAjedrez(){
+  if(!juegoActivo) return;
+  dibujarAjedrez();
+  animationFrame=requestAnimationFrame(actualizarAjedrez);
+}
+
+function dibujarAjedrez(){
+  fondo();
+  const simbolos={'k':'♚','q':'♛','r':'♜','b':'♝','n':'♞','p':'♟','K':'♔','Q':'♕','R':'♖','B':'♗','N':'♘','P':'♙'};
+  for(let f=0;f<8;f++) for(let c=0;c<8;c++){
+    ctx.fillStyle=(f+c)%2===0?"#eeeed2":"#769656";
+    ctx.fillRect(AJEDREZ_OX+c*AJEDREZ_SIZE,AJEDREZ_OY+f*AJEDREZ_SIZE,AJEDREZ_SIZE,AJEDREZ_SIZE);
+    if(ajedrezSeleccion && ajedrezSeleccion.f===f && ajedrezSeleccion.c===c){ ctx.fillStyle="rgba(255,220,0,0.5)"; ctx.fillRect(AJEDREZ_OX+c*AJEDREZ_SIZE,AJEDREZ_OY+f*AJEDREZ_SIZE,AJEDREZ_SIZE,AJEDREZ_SIZE); }
+    if(ajedrezMovimientos.some(m=>m.f===f&&m.c===c)){ ctx.fillStyle=ajedrezTablero[f][c]?"rgba(220,50,50,0.55)":"rgba(30,30,30,0.28)"; ctx.beginPath(); ctx.arc(AJEDREZ_OX+c*AJEDREZ_SIZE+30,AJEDREZ_OY+f*AJEDREZ_SIZE+30,ajedrezTablero[f][c]?24:8,0,Math.PI*2); ctx.fill(); }
+    const p=ajedrezTablero[f][c];
+    if(p){ ctx.fillStyle=p===p.toUpperCase()?"#fff":"#111"; ctx.font="45px Arial"; ctx.textAlign="center"; ctx.textBaseline="middle"; ctx.fillText(simbolos[p],AJEDREZ_OX+c*AJEDREZ_SIZE+30,AJEDREZ_OY+f*AJEDREZ_SIZE+31); }
+  }
+  ctx.textAlign="left"; ctx.textBaseline="alphabetic"; ctx.fillStyle="white"; ctx.font="bold 20px Arial";
+  ctx.fillText(`Turno: ${ajedrezTurno==="W"?"Blancas":"Negras"}`,30,35);
+  ctx.font="14px Arial"; ctx.fillText("Clic en una pieza y luego en una casilla marcada para moverla",30,58);
+}
+
+
+/* =========================================================
+   LIMPIAR TECLAS
+========================================================= */
+
+window.addEventListener("blur", function() { teclas = {}; });
+
+</script>
+
+</body>
+
+</html>
